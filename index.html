@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12306B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TNH">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>TNH</title>
+<style>
+:root{--navy:#12306B;--navy2:#1F4FD1;--teal:#1F4FD1;--teal-l:#e8eefc;--red:#C8102E;--red2:#E8344B;--bg:#F4F6FB;--card:#fff;--line:#e3e8ee;--text:#191919;--text2:#5b6675;--muted:#8a94a3;
+--s1:#257de0;--seq1:#c3d8f2;--seq2:#a9cbf3;--seq3:#5b9ee9;--seq4:#257de0;--seq5:#17549c;
+--good:#0a7d2c;--goodbg:#e4f4e8;--warn:#9a5b00;--warnbg:#fff2d6;--crit:#b3261e;--critbg:#fde7e6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+button,input,select,textarea{font-family:inherit;font-size:13px}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:22px;padding:0 20px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;white-space:nowrap}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--teal);display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+.brand small{display:block;font-weight:400;font-size:11px;opacity:.7}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav a{color:#c9d6e3;text-decoration:none;padding:8px 13px;border-radius:8px;font-weight:500;cursor:pointer}
+nav a.on{background:var(--navy2);color:#fff} nav a:hover{color:#fff}
+.user{display:flex;align-items:center;gap:10px;font-size:13px;position:relative;cursor:pointer}
+.av{width:32px;height:32px;border-radius:50%;background:#2c5378;display:grid;place-items:center;font-weight:700}
+.role{font-size:11px;background:#e9b949;color:#3b2a00;padding:2px 8px;border-radius:10px;font-weight:600}
+.menu{position:absolute;right:0;top:44px;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.15);min-width:200px;z-index:60;padding:6px}
+.menu a{display:block;padding:9px 12px;border-radius:7px;cursor:pointer;color:var(--text);text-decoration:none} .menu a:hover{background:var(--bg)}
+main{padding:20px 20px 96px;max-width:1500px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px} .sub{color:var(--text2);margin:0 0 16px}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h3{margin:0 0 2px;font-size:14px} .hint{color:var(--text2);font-size:12px;margin:0 0 10px}
+.filters{display:flex;gap:10px;margin-bottom:16px;align-items:center;flex-wrap:wrap}
+.filters label{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px}
+.filters select,.filters input{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff}
+.btn{border:0;border-radius:8px;padding:9px 15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--teal);color:#fff} .btn.g{background:#fff;border:1px solid var(--line);color:var(--text)}
+.btn.d{background:#fff;border:1px solid #f0c4c0;color:var(--crit)} .btn.sm{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:default}
+.kpi .v{font-size:27px;font-weight:700;margin-top:6px} .kpi .l{color:var(--text2);font-size:12px;font-weight:500} .kpi .d{font-size:12px;color:var(--text2);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--text2);font-weight:600;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer} tr.click:hover{background:#f7fafc}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:10px;white-space:nowrap}
+.chip.ok{background:var(--goodbg);color:var(--good)} .chip.w{background:var(--warnbg);color:var(--warn)} .chip.c{background:var(--critbg);color:var(--crit)} .chip.n{background:#eef1f5;color:var(--text2)} .chip.t{background:var(--teal-l);color:var(--teal)}
+.bar{height:6px;background:#eef1f5;border-radius:3px;overflow:hidden;width:100px;display:inline-block;vertical-align:middle}
+.bar i{display:block;height:100%;background:var(--s1);border-radius:3px}
+.tip{position:absolute;background:#191919;color:#fff;font-size:12px;padding:7px 10px;border-radius:6px;pointer-events:none;z-index:90;white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--text2)}
+/* entry */
+.entry{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px}
+.secnav{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;align-self:start;position:sticky;top:10px}
+.secnav .grp{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:10px 10px 4px;font-weight:600}
+.secnav a{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;color:var(--text);cursor:pointer;font-size:13px}
+.secnav a:hover{background:var(--bg)} .secnav a.on{background:var(--teal-l);color:var(--teal);font-weight:600}
+.secnav a span{font-size:11px;color:var(--text2)} .secnav a span.dn{color:var(--good);font-weight:700}
+.recbar{display:flex;align-items:center;gap:12px;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;flex-wrap:wrap}
+.recbar .mrn{font-size:18px;font-weight:700}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tabs a{padding:7px 12px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--text2);background:#fff;cursor:pointer}
+.tabs a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 16px}
+.f label{display:block;font-weight:600;font-size:12.5px;margin-bottom:2px}
+.f .h{font-size:11px;color:var(--muted);margin-bottom:5px;min-height:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f input,.f select,.f textarea{width:100%;border:1px solid #cfd7e1;border-radius:7px;padding:8px 9px;background:#fff}
+.f textarea{height:70px;resize:vertical}
+.f input[readonly]{background:#eef2fd;border-color:#c3d2f7;color:var(--teal);font-weight:600}
+.f.wide{grid-column:1/-1}
+.seg{display:flex;border:1px solid #cfd7e1;border-radius:7px;overflow:hidden;background:#fff}
+.seg b{flex:1;text-align:center;padding:8px 4px;font-size:12.5px;font-weight:500;color:var(--text2);border-right:1px solid #cfd7e1;cursor:pointer;user-select:none}
+.seg b:last-child{border-right:0} .seg b.on{background:var(--teal);color:#fff;font-weight:600}
+.seg.dis{opacity:.45;pointer-events:none}
+.msg{font-size:11px;margin-top:3px} .msg.e{color:var(--crit)} .msg.w{color:var(--warn)}
+.f.bad input{border-color:var(--crit);background:#fff8f7} .f.warn input{border-color:#e0a530;background:#fffbf0}
+.multi{display:flex;flex-wrap:wrap;gap:6px} .multi label{font-weight:500;font-size:12px;border:1px solid #cfd7e1;border-radius:7px;padding:6px 8px;cursor:pointer;margin:0}
+.multi label.on{background:var(--teal);color:#fff;border-color:var(--teal)} .multi input{display:none}
+.ts{overflow-x:auto} .ts table{min-width:760px}
+.ts th,.ts td{text-align:center;padding:4px} .ts td:first-child,.ts th:first-child{text-align:left;font-weight:600;white-space:nowrap}
+.ts input{width:70px;border:1px solid #cfd7e1;border-radius:6px;padding:6px 4px;text-align:center}
+.ts table.drug input{width:58px} .ts table.drug input[type=date]{width:128px!important}
+.ts input[readonly]{background:#eef2fd;border-color:#c3d2f7;color:var(--teal);font-weight:600}
+.ts input:disabled{background:#f4f6f8;border-color:#eceff3}
+.ts input.bad{border-color:var(--crit);background:#fff8f7} .ts input.warn{border-color:#e0a530;background:#fffbf0}
+.ts tr.run td{font-size:12px;color:var(--text2)} .yes{color:var(--teal);font-weight:700}
+.timing{border:1px solid #bfe0e3;background:#f6fbfb;border-radius:12px;padding:14px;margin-bottom:16px}
+.timing h4{margin:0 0 2px;font-size:13.5px}
+.subh{margin:18px 0 8px;font-size:14px}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:11px 20px;display:flex;align-items:center;gap:10px;z-index:30}
+.savebar .st{color:var(--text2);font-size:13px;flex:1}
+.note{background:var(--warnbg);border:1px solid #f1d7a0;color:#5c3b00;border-radius:10px;padding:12px 14px;font-size:13px;margin-bottom:14px}
+.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#12306B 0%,#1F4FD1 55%,#C8102E 130%);padding:20px}
+.lbox{background:#fff;border-radius:16px;padding:32px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.lbox .f{margin-bottom:14px} .err{color:var(--crit);font-size:13px;min-height:18px;margin:6px 0}
+.ovl{position:fixed;inset:0;background:rgba(15,42,68,.45);display:grid;place-items:center;z-index:80;padding:20px}
+.dlg{background:#fff;border-radius:14px;padding:22px;max-width:480px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.dlg h3{margin:0 0 8px} .dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;background:#191919;color:#fff;padding:10px 16px;border-radius:10px;z-index:95;font-size:13px}
+.mono{font-family:ui-monospace,Consolas,monospace;background:#eef1f5;padding:2px 6px;border-radius:5px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #cfd7e1;border-top-color:var(--teal);border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.bell{position:relative;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:#c9d6e3}
+.bell:hover,.bell.on{background:var(--navy2);color:#fff}
+.badge{position:absolute;top:2px;right:1px;background:#ec4647;color:#fff;font-size:10px;font-weight:700;border-radius:9px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--navy)}
+.npanel{position:absolute;right:0;top:46px;width:360px;max-height:70vh;overflow:auto;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.18);z-index:70;cursor:default}
+.npanel h4{margin:0;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13.5px}
+.npanel .it{padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:10px;align-items:center}
+.npanel .it:hover{background:var(--bg)} .npanel .it b{font-size:13px} .npanel .it div{flex:1;font-size:12px;color:var(--text2)}
+.dd{position:relative} .dd .ddb{width:100%;text-align:left;border:1px solid #cfd7e1;border-radius:7px;padding:8px 30px 8px 9px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235b6675'/%3E%3C/svg%3E") no-repeat right 10px center;cursor:pointer;min-height:36px}
+.dd .ddp{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 10px 26px rgba(0,0,0,.14);z-index:40;padding:6px;display:none}
+.dd.open .ddp{display:block} .dd .ddp label{display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:6px;font-weight:500;font-size:13px;cursor:pointer;margin:0}
+.dd .ddp label:hover{background:var(--bg)} .dd .ddp input{width:auto}
+.cbx{display:flex!important;gap:10px;align-items:center;border:1px solid #cfd7e1;border-radius:7px;padding:9px 10px;font-weight:500!important;cursor:pointer;background:#fff}
+.cbx input{width:18px!important;height:18px}
+.ibtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--text)}
+.ibtn.del{color:var(--crit);border-color:#f0c4c0} .ibtn svg{width:16px;height:16px}
+.ytabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ytabs a{padding:6px 11px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;background:#fff}
+.ytabs a span{color:var(--muted);font-weight:500;margin-left:2px} .ytabs a.on{background:var(--navy);color:#fff;border-color:var(--navy)} .ytabs a.on span{color:#c9d6e3}
+.scrollbox{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.scrollbox table th{position:sticky;top:0;background:#fff;z-index:1}
+.defi{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer} .defi:hover{background:#f7fafc}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:14px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px 14px} .mini h4{margin:0 0 2px;font-size:13.5px}
+@media(max-width:900px){.entry{grid-template-columns:1fr}.secnav{position:static}.kpis{grid-template-columns:repeat(2,1fr)!important}.two,.three{grid-template-columns:1fr!important}}
+/* ===== TNH app: red + blue theme ===== */
+body{background:var(--bg);-webkit-tap-highlight-color:transparent}
+header{background:linear-gradient(120deg,#12306B 0%,#173f9a 70%,#1F4FD1 100%);border-bottom:3px solid var(--red);padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:50}
+.logo{background:#fff;overflow:hidden;padding:0} .logo img{width:100%;height:100%;display:block}
+.lbox .logo{width:44px;height:44px;border-radius:12px;box-shadow:0 2px 8px rgba(18,48,107,.25)}
+nav a.on{background:rgba(255,255,255,.14);box-shadow:inset 0 -3px 0 var(--red2)}
+.role{background:var(--red);color:#fff}
+.av{background:var(--red)}
+.btn.p{background:linear-gradient(135deg,#1F4FD1,#12306B)}
+.btn.d,.btn.danger{background:var(--red);color:#fff}
+.badge{background:var(--red)!important}
+h1{font-family:"Space Grotesk",Inter,system-ui,sans-serif;color:#12306B}
+.card{border-radius:14px;box-shadow:0 1px 2px rgba(18,48,107,.05)}
+.tabbar{display:none}
+/* next-scan + more */
+.nx{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.nx:last-child{border-bottom:0}
+.nx .dt{min-width:58px;text-align:center;border-radius:12px;padding:6px 4px;background:#e8eefc;color:#12306B;font-weight:700;line-height:1.1}
+.nx .dt small{display:block;font-size:10px;font-weight:600;opacity:.75;text-transform:uppercase}
+.nx .dt.od{background:#fde7ea;color:var(--red)} .nx .dt.sn{background:#fff2d6;color:#9a5b00}
+.nx .who{flex:1;min-width:0} .nx .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx .who span{color:var(--text2);font-size:12px}
+.mlist a{display:flex;align-items:center;gap:12px;padding:14px 6px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;cursor:pointer;font-weight:500}
+.mlist a:last-child{border-bottom:0} .mlist a svg{color:#1F4FD1;flex:none} .mlist a.out{color:var(--red)} .mlist a.out svg{color:var(--red)}
+@media(max-width:820px){
+  header{gap:10px;padding:env(safe-area-inset-top) 14px 0;min-height:56px;flex-wrap:nowrap}
+  header nav{display:none}
+  .brand{flex:1;font-size:16px} .brand small{display:none}
+  .user>div:first-child{display:none}
+  .npanel{position:fixed!important;left:10px!important;right:10px!important;top:calc(64px + env(safe-area-inset-top))!important;width:auto!important}
+  .menu{position:fixed!important;right:10px!important;top:calc(64px + env(safe-area-inset-top))!important}
+  main{padding:14px 12px calc(110px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(18,48,107,.08)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#7a8597;cursor:pointer;text-decoration:none;padding:4px 0}
+  .tabbar a.on{color:#1F4FD1}
+  .tabbar a svg{width:23px;height:23px}
+  .tabbar a.mid{margin-top:-26px}
+  .tabbar a.mid i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#1F4FD1,#12306B);
+    box-shadow:0 6px 16px rgba(31,79,209,.4);border:4px solid #fff}
+  .tabbar a.mid.on i{background:linear-gradient(140deg,#E8344B,#C8102E);box-shadow:0 6px 16px rgba(200,16,46,.4)}
+  .tabbar a.mid.on{color:var(--red)}
+  .card{padding:13px}
+  main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  main{max-width:100vw}
+  main table th,main table td{white-space:nowrap}
+  .toast{bottom:calc(140px + env(safe-area-inset-bottom))}
+  .minis{grid-template-columns:minmax(0,1fr)!important}
+  .mini{min-width:0}
+  .mini svg{max-width:100%;height:auto}
+  .lbox{padding:26px 22px}
+
+  /* data entry on phones: chip strip for sections, compact save bar above the tab bar */
+  .secnav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;position:sticky;top:calc(59px + env(safe-area-inset-top));z-index:20;padding:6px;border-radius:12px;scrollbar-width:none}
+  .secnav::-webkit-scrollbar{display:none}
+  .secnav .grp{display:none}
+  .secnav a{flex:none;white-space:nowrap;gap:6px;border:1px solid var(--line);border-radius:20px;padding:7px 12px;font-size:12.5px}
+  .secnav a.on{border-color:#1F4FD1}
+  .savebar{bottom:calc(66px + env(safe-area-inset-bottom));padding:8px 10px;gap:6px;box-shadow:0 -4px 14px rgba(18,48,107,.08)}
+  .savebar .st{display:none}
+  .savebar .ibtn{font-size:0;gap:0;padding:8px}
+  .savebar .ibtn svg{width:18px;height:18px}
+  .savebar .btn{padding:9px 11px;font-size:12.5px}
+  .savebar #prev{font-size:0;padding:9px 12px} .savebar #prev::before{content:"\2190";font-size:15px}
+  .savebar #svn{margin-left:auto}
+  .entry{margin-bottom:70px}
+}
+@media(min-width:821px) and (max-width:1100px){main{padding:18px 16px 40px}}
+
+</style>
+</head>
+<body>
+<div id="app"><div class="login"><span class="spin"></span></div></div>
+<div id="modal"></div>
+<script>
+/* ======================= state & helpers ======================= */
+var S={token:null,user:null,meta:null,FM:{},view:'dashboard',rec:null,tab:'baby',sec:'Demographics',dirty:{baby:{},scans:{}},sheetUrl:'',dash:null,records:null,users:null,dashF:{from:'',to:'',ind:'',ga:'',echo:''},search:''};
+var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var API_URL='https://script.google.com/macros/s/AKfycbzr37eHQyfu0-uBXS6Dz_x3JSsdpjyJkl8cGNurv395vX-MOmbOpKLGBFrfgyCf4CgY/exec';
+function call(fn){var a=Array.prototype.slice.call(arguments,1);
+  return fetch(API_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a})})
+  .then(function(r){if(!r.ok)throw new Error('The server answered '+r.status+'. Please try again.');return r.json()},
+        function(){throw new Error('No connection to the registry. Check your internet and try again.')})
+  .then(function(j){if(j&&j.ok)return j.result;var m=(j&&j.error)||'Unknown error';
+    if(m.indexOf('SESSION')>-1){S.token=null;LS.del('tne_token');toast('Your session ended — please sign in again.');loginView();throw new Error('SESSION')}
+    throw new Error(m)})}
+
+function toast(m,ms){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},ms||2800)}
+function modal(html,btns){return new Promise(function(res){
+  $('#modal').innerHTML='<div class="ovl"><div class="dlg">'+html+'<div class="acts">'+btns.map(function(b,i){return '<button class="btn '+(b.cls||'g')+'" data-i="'+i+'">'+esc(b.t)+'</button>'}).join('')+'</div></div></div>';
+  $$('#modal .acts button').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,v=btns[i].v;if(typeof v==='function')v=v();$('#modal').innerHTML='';res(v)}})})}
+function confirmBox(title,msg,ok,cls){return modal('<h3>'+esc(title)+'</h3><div style="color:#5b6675;line-height:1.5">'+msg+'</div>',[{t:'Cancel',v:false},{t:ok||'OK',v:true,cls:cls||'p'}])}
+function fail(e){if(e&&e.message!=='SESSION')modal('<h3>Something went wrong</h3><div style="color:#5b6675">'+esc(e.message)+'</div>',[{t:'OK',v:1,cls:'p'}])}
+function human(n){return n.replace(/_/g,' ').replace(/ percent$/,' (%)').replace(/ gt(\d)/,' >$1').replace(/ lt(\d)/,' <$1')}
+function label(f){return f.lab||human(f.n)}
+function num(v){if(v===''||v==null)return null;var n=Number(v);return isNaN(n)?null:n}
+function r_(x,dp){var p=Math.pow(10,dp);return Math.round(x*p)/p}
+function optLabel(f,v){if(v===''||v==null)return '';var o=(f.o||[]).filter(function(o){return String(o[0])===String(v)})[0];return o?o[1]:String(v)}
+function genPw(){var a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz',d='23456789',s='';for(var i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];s+='-';for(i=0;i<4;i++)s+=d[Math.floor(Math.random()*d.length)];return s}
+var ROLE_LABEL={viewer:'Viewer',editor:'Data entry',superuser:'Superuser'};
+function canEdit(){return S.user&&(S.user.role==='editor'||S.user.role==='superuser')}
+function isSuper(){return S.user&&S.user.role==='superuser'}
+
+/* ======================= login ======================= */
+function loginView(msg){
+  document.getElementById('app').innerHTML='<div class="login"><form class="lbox" id="lf"><div class="brand" style="color:#12306B;margin-bottom:22px"><div class="logo"><img src="icon-192.png" alt=""></div><div>TNH Registry<small style="color:#5b6675;opacity:1">Developed by Dr. Sarhan and Dr. Abdulaziz H.</small></div></div>'+
+  '<div class="f"><label>Username</label><input id="lu" autocomplete="username" autocapitalize="none" required></div>'+
+  '<div class="f"><label>Password</label><input id="lp" type="password" autocomplete="current-password" required></div>'+
+  '<label style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:#5b6675;margin-bottom:14px"><input type="checkbox" id="lr" style="width:auto"> Keep me signed in on this device (superuser, 14 days)</label>'+
+  '<div class="err" id="le">'+esc(msg||'')+'</div><button class="btn p" style="width:100%;padding:12px" id="lb">Sign in</button>'+
+  '<p style="font-size:12px;color:#5b6675;margin:14px 0 0">Accounts are created by the registry superuser.</p></form></div>';
+  $('#lf').onsubmit=function(e){e.preventDefault();var b=$('#lb');b.disabled=true;b.innerHTML='<span class="spin"></span>';$('#le').textContent='';
+    call('login',$('#lu').value.trim(),$('#lp').value,$('#lr').checked).then(function(r){S.token=r.token;LS.set('tne_token',r.token);S.user=r.user;
+      if(r.user.mustChange)pwView(true);else boot()}).catch(function(e){b.disabled=false;b.textContent='Sign in';$('#le').textContent=e.message})};
+}
+function pwView(forced){
+  document.getElementById('app').innerHTML='<div class="login"><form class="lbox" id="pf"><h2 style="margin:0 0 6px;font-size:20px">'+(forced?'Set your own password':'Change password')+'</h2>'+
+  '<p style="color:#5b6675;font-size:13px;margin:0 0 18px">'+(forced?'This is your first sign-in with a temporary password. ':'')+'At least 8 characters, with letters and numbers.</p>'+
+  '<div class="f"><label>Current password</label><input id="p0" type="password" autocomplete="current-password" required></div>'+
+  '<div class="f"><label>New password</label><input id="p1" type="password" autocomplete="new-password" required></div>'+
+  '<div class="f"><label>Repeat new password</label><input id="p2" type="password" autocomplete="new-password" required></div>'+
+  '<div class="err" id="pe"></div><button class="btn p" style="width:100%;padding:12px" id="pb">Save password</button>'+
+  (forced?'':'<button type="button" class="btn g" style="width:100%;margin-top:8px" id="pc">Cancel</button>')+'</form></div>';
+  if(!forced)$('#pc').onclick=function(){render()};
+  $('#pf').onsubmit=function(e){e.preventDefault();if($('#p1').value!==$('#p2').value){$('#pe').textContent='The new passwords do not match.';return}
+    var b=$('#pb');b.disabled=true;call('changePassword',S.token,$('#p0').value,$('#p1').value).then(function(u){S.user=u;toast('Password saved');boot()})
+    .catch(function(e){b.disabled=false;$('#pe').textContent=e.message})};
+}
+function boot(){
+  call('getMeta',S.token).then(function(r){S.meta=r.meta;S.user=r.user;S.sheetUrl=r.sheetUrl;S.FM={};
+    r.meta.fields.concat(r.meta.extra).forEach(function(f){S.FM[f.n]=f});
+    S.gateCtl={};Object.keys(r.meta.gates).forEach(function(k){S.gateCtl[r.meta.gates[k][0]]=1});
+    if(S.user.mustChange){pwView(true);return}
+    go('dashboard');loadNotes()}).catch(function(e){if(e.message!=='SESSION')loginView(e.message)});
+}
+
+/* ======================= shell ======================= */
+function header(){var tabs=[['dashboard','Dashboard'],['records','Patients'],['next','Next scan'],['entry','Data entry'],['codebook','Codebook']];if(isSuper())tabs.push(['users','Users']);
+  var ini=(S.user.fullName||S.user.username).replace(/^Dr\.?\s*/,'').split(/\s+/).map(function(x){return x[0]}).slice(0,2).join('').toUpperCase();
+  return '<header><div class="brand"><div class="logo"><img src="icon-192.png" alt=""></div><div>TNH Registry<small>Developed by Dr. Sarhan and Dr. Abdulaziz H.</small></div></div><nav>'+
+  tabs.map(function(t){return '<a data-go="'+t[0]+'" class="'+(S.view===t[0]?'on':'')+'">'+t[1]+'</a>'}).join('')+'</nav>'+
+  '<div class="bell" id="bell" title="Scans due in the next 7 days"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="bcount"></span></div>'+
+  '<div class="user" id="um"><div style="text-align:right">'+esc(S.user.fullName||S.user.username)+'<br><span class="role">'+ROLE_LABEL[S.user.role]+'</span></div><div class="av">'+esc(ini)+'</div></div></header>'+tabbar()}
+function render(){var v=S.view;
+  var body=v==='dashboard'?dashView():v==='records'?recordsView():v==='entry'?entryView():v==='codebook'?codebookView():v==='users'?usersView():v==='next'?nextView():v==='more'?moreView():'';
+  document.getElementById('app').innerHTML=header()+body;
+  $$('[data-go]').forEach(function(a){a.onclick=function(){go(a.dataset.go)}});
+  $('#um').onclick=function(e){e.stopPropagation();var m=$('.menu');if(m){m.remove();return}
+    var h='<div class="menu"><a id="m1">Change password</a>'+(S.sheetUrl?'<a href="'+esc(S.sheetUrl)+'" target="_blank">Open the Google Sheet</a>':'')+'<a id="m2">Sign out</a></div>';
+    $('#um').insertAdjacentHTML('beforeend',h);$('#m1').onclick=function(){leaveEntry().then(function(ok){if(ok)pwView(false)})};
+    $('#m2').onclick=function(){leaveEntry().then(function(ok){if(!ok)return;call('logout',S.token);S.token=null;LS.del('tne_token');loginView()})}};
+  $('#bell').onclick=function(e){e.stopPropagation();var pn=$('.npanel');if(pn){pn.remove();$('#bell').classList.remove('on');return}$('#bell').classList.add('on');
+    var N=S.notes||[];$('#bell').insertAdjacentHTML('beforeend','<div class="npanel"><h4>Next scans due (7 days)</h4>'+(N.length?N.map(function(n,i){var od=n.left<0;
+      return '<div class="it" data-ni="'+i+'"><span class="chip '+(od?'c':n.left<=1?'w':'t')+'">'+(od?Math.abs(n.left)+' d overdue':n.left===0?'Today':n.left===1?'Tomorrow':'in '+n.left+' d')+'</span><div><b style="color:#191919">MRN '+esc(n.mrn)+'</b><br>'+esc(n.date.slice(8,10)+'/'+n.date.slice(5,7)+'/'+n.date.slice(0,4))+' · booked at scan '+esc(n.scan)+(n.ga!==''?' · GA '+esc(n.ga):'')+'</div></div>'}).join(''):'<div class="empty" style="padding:24px">No scans due in the next 7 days</div>')+'</div>');
+    $$('.npanel .it').forEach(function(it){it.onclick=function(ev){ev.stopPropagation();var n=N[+it.dataset.ni];$('.npanel').remove();openRecord(n.mrn,String(n.scan))}});
+    $('.npanel').onclick=function(ev){ev.stopPropagation()}};
+  updateBell();
+  document.onclick=function(){var m=$('.menu');if(m)m.remove();var pn=$('.npanel');if(pn){pn.remove();var b=$('#bell');if(b)b.classList.remove('on')}$$('.dd.open').forEach(function(d){d.classList.remove('open')})};
+  ({dashboard:bindDash,records:bindRecords,entry:bindEntry,codebook:bindCodebook,users:bindUsers,next:bindNext,more:bindMore})[v]();
+}
+function updateBell(){var b=$('#bcount');if(!b)return;var n=(S.notes||[]).length;b.className=n?'badge':'';b.textContent=n?(n>99?'99+':n):''}
+function loadNotes(){call('getNotifications',S.token,7).then(function(n){S.notes=n;updateBell();if(S.view==='dashboard'&&S.dash&&!$('.npanel'))render()}).catch(function(){})}
+function go(v){leaveEntry().then(function(ok){if(!ok)return;
+  if(v==='entry'&&!S.rec){v='records';toast('Open a record or add a new baby first')}
+  S.view=v;
+  if(v==='dashboard'){S.dash=null;render();loadNotes();call('getDashboard',S.token).then(function(d){S.dash=d;if(S.view==='dashboard')render()}).catch(fail)}
+  else if(v==='records'){S.records=null;render();call('getRecords',S.token).then(function(d){S.records=d;if(S.view==='records')render()}).catch(fail)}
+  else if(v==='next'){S.nextList=null;render();call('getNotifications',S.token,3650).then(function(d){S.nextList=d;if(S.view==='next')render()}).catch(fail)}
+  else if(v==='users'){S.users=null;render();call('listUsers',S.token).then(function(d){S.users=d;if(S.view==='users')render()}).catch(fail)}
+  else render()})}
+function isDirty(){return Object.keys(S.dirty.baby).length||Object.keys(S.dirty.scans).some(function(k){return Object.keys(S.dirty.scans[k]).length})}
+function leaveEntry(){if(S.view!=='entry'||!isDirty())return Promise.resolve(true);return save(false).then(function(){return true}).catch(function(e){fail(e);return false})}
+window.addEventListener('beforeunload',function(e){if(isDirty()){e.preventDefault();e.returnValue=''}});
+
+/* ======================= charts ======================= */
+function hbar(rows,o){o=o||{};var w=o.w||600,lw=o.lw||160,bh=20,gap=8,H=rows.length*(bh+gap)+4,mx=o.max||Math.max.apply(null,rows.map(function(r){return r[1]}).concat([1]));
+  return '<svg width="'+w+'" style="max-width:100%;height:auto" viewBox="0 0 '+w+' '+H+'" role="img">'+rows.map(function(r,i){var y=i*(bh+gap),bw=(w-lw-70)*r[1]/mx,c=o.color?o.color(r[1]):'var(--s1)',lab=r[2]!=null?r[2]:r[1]+(o.unit||'');
+  return '<g class="hv" data-t="'+esc(r[0]+': '+(r[3]||lab))+'"><rect x="0" y="'+y+'" width="'+w+'" height="'+bh+'" fill="transparent"/><text x="'+(lw-8)+'" y="'+(y+14)+'" text-anchor="end" font-size="12" fill="#5b6675">'+esc(r[0].length>36?r[0].slice(0,35)+'…':r[0])+'</text>'+
+  '<rect x="'+lw+'" y="'+y+'" width="'+Math.max(bw,r[1]>0?4:0)+'" height="'+bh+'" rx="4" fill="'+c+'"/><text x="'+(lw+bw+6)+'" y="'+(y+14)+'" font-size="12" fill="#191919" font-weight="600">'+esc(lab)+'</text></g>'}).join('')+'</svg>'}
+function vbar(vals,labels,o){o=o||{};var w=o.w||760,h=o.h||260,pl=34,pb=24,n=Math.max(vals.length,1),mx=Math.max.apply(null,vals.concat([4]))*1.15,bw=(w-pl)/n,step=niceStep(mx),g='';
+  for(var t=0;t<=mx;t+=step){var y=h-pb-(h-pb-8)*t/mx;g+='<line x1="'+pl+'" x2="'+w+'" y1="'+y+'" y2="'+y+'" stroke="#eef1f5"/><text x="'+(pl-6)+'" y="'+(y+4)+'" font-size="10" fill="#8a94a3" text-anchor="end">'+t+'</text>'}
+  var every=Math.ceil(n/12);
+  return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" role="img">'+g+vals.map(function(v,i){var bh=(h-pb-8)*v/mx,x=pl+i*bw+1;
+  return '<g class="hv" data-t="'+esc(labels[i]+': '+v+' scans')+'"><rect x="'+x+'" y="0" width="'+Math.max(bw-2,1)+'" height="'+(h-pb)+'" fill="transparent"/><rect x="'+x+'" y="'+(h-pb-bh)+'" width="'+Math.max(bw-2,1)+'" height="'+bh+'" rx="2" fill="var(--s1)"/></g>'+
+  (i%every===0?'<text x="'+x+'" y="'+(h-6)+'" font-size="10" fill="#5b6675">'+esc(labels[i])+'</text>':'')}).join('')+'</svg>'}
+function niceStep(mx){var s=[1,2,5,10,20,25,50,100,200,500];for(var i=0;i<s.length;i++)if(mx/s[i]<=6)return s[i];return 1000}
+function seqColor(v){return v>=85?'var(--seq5)':v>=70?'var(--seq4)':v>=55?'var(--seq3)':v>=40?'var(--seq2)':'var(--seq1)'}
+document.addEventListener('mousemove',function(e){var t=e.target.closest&&e.target.closest('.hv'),tip=document.getElementById('lt');
+  if(!t){if(tip)tip.remove();return} if(!tip){tip=document.createElement('div');tip.id='lt';tip.className='tip';document.body.appendChild(tip)}
+  tip.textContent=t.dataset.t;tip.style.left=(e.pageX+14)+'px';tip.style.top=(e.pageY-34)+'px'});
+
+/* ======================= dashboard ======================= */
+var OUTCOMES=[['BPD','BPD (any)'],['BPD_Moderate_or_Severe','BPD moderate/severe'],['Mortality','Mortality'],['IVH_Grade','IVH grade III–IV'],['Late_Onset_Sepsis','Late-onset sepsis'],['NEC','NEC'],['ROP_Needed_Treatment','ROP needing treatment'],['PDA_Treated','PDA treated'],['Hypotension','Hypotension'],['Inotropes','Inotropes'],['Nitric_Oxide','iNO']];
+function gaGroup(ga){return ga==null?'':ga<28?'<28':ga<32?'28–31':ga<37?'32–36':'≥37'}
+function fmtGA(g){if(g==null)return '–';var w=Math.floor(g),d=Math.round((g-w)*7);if(d===7){w++;d=0}return w+'+'+d+' wk'}
+function median(a){a=a.filter(function(x){return x!=null}).sort(function(x,y){return x-y});if(!a.length)return null;var m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2}
+function dashView(){
+  if(!S.dash)return '<main><div class="empty"><span class="spin"></span> Loading dashboard…</div></main>';
+  var D=S.dash,F=S.dashF,M=S.meta,IND=S.FM.Indication,ECHO=S.FM.Echo_Data,SEQ=S.FM.iNO_Inotrope_Sequence;
+  var bab={};D.babies.forEach(function(b){if(!F.ga||gaGroup(b.ga)===F.ga)bab[b.mrn]=b});
+  var scans=D.scans.filter(function(s){if(!bab[s.mrn])return false;if(F.ind&&(s.ind||[]).indexOf(F.ind)<0)return false;
+    if(F.from||F.to){if(!s.date)return false;var m=s.date.slice(0,7);if(F.from&&m<F.from)return false;if(F.to&&m>F.to)return false}return true});
+  var scanFilter=F.ind||F.from||F.to,inB={};scans.forEach(function(s){inB[s.mrn]=1});
+  var babies=Object.keys(bab).filter(function(k){return !scanFilter||inB[k]}).map(function(k){return bab[k]});
+  var filters='<div class="filters"><label>From <input type="month" id="ff" value="'+F.from+'"></label><label>To <input type="month" id="ft" value="'+F.to+'"></label>'+
+   '<label>Indication <select id="fi"><option value="">All</option>'+IND.o.map(function(o){return '<option value="'+o[0]+'"'+(F.ind==o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></label>'+
+   '<label>GA group <select id="fg">'+['','<28','28–31','32–36','≥37'].map(function(g){return '<option value="'+g+'"'+(F.ga===g?' selected':'')+'>'+(g?esc(g)+' wk':'All')+'</option>'}).join('')+'</select></label>'+
+
+   '<button class="btn g sm" id="fr">Reset</button><span style="flex:1"></span>'+(canEdit()?'<button class="btn p" id="nb">+ New baby</button>':'')+'</div>';
+  if(!D.babies.length)return '<main><h1>Registry overview</h1><p class="sub">Live from the Google Sheet</p>'+filters+'<div class="card empty">No records yet. '+(canEdit()?'Use <b>+ New baby</b> to add the first one.':'')+'</div></main>';
+  // KPIs
+  var babyPct=function(b){return b.pct};
+  var full=babies.filter(function(b){return babyPct(b)>=95}).length;
+  var kpis=[['Babies',babies.length,''],['Echo scans',scans.length,babies.length?(scans.length/babies.length).toFixed(1)+' scans per baby':''],
+    ['Next scans due (7 days)',(S.notes||[]).length,(S.notes||[]).filter(function(n){return n.left<0}).length+' overdue · see the bell'],
+    ['Median GA / BW',fmtGA(median(babies.map(function(b){return b.ga}))),(function(x){return x==null?'BW –':Math.round(x).toLocaleString()+' g'})(median(babies.map(function(b){return b.bw})))],
+    ['Records ≥95% complete',babies.length?Math.round(100*full/babies.length)+'%':'–',(babies.length-full)+' need completing']];
+  // months
+  var dated=scans.filter(function(s){return s.date}).map(function(s){return s.date.slice(0,7)}).sort(),mv=[],ml=[];
+  if(dated.length){var a=(F.from||dated[0]).split('-').map(Number),b=(F.to||dated[dated.length-1]).split('-').map(Number),cnt={};dated.forEach(function(m){cnt[m]=(cnt[m]||0)+1});
+    var y=a[0],m=a[1],guard=0;while((y<b[0]||(y===b[0]&&m<=b[1]))&&guard++<240){var k=y+'-'+(m<10?'0':'')+m;mv.push(cnt[k]||0);ml.push(new Date(y,m-1,1).toLocaleString('en',{month:'short'})+' '+y);m++;if(m>12){m=1;y++}}}
+  var indRows=IND.o.map(function(o){return [o[1],scans.filter(function(s){return (s.ind||[]).indexOf(String(o[0]))>-1}).length]}).filter(function(r){return r[1]>0}).sort(function(x,y){return y[1]-x[1]});
+  var noInd=scans.filter(function(s){return !(s.ind||[]).length}).length;if(noInd)indRows.push(['Not recorded',noInd]);
+  var outRows=OUTCOMES.map(function(o){var ivh=o[0]==='IVH_Grade',rec=babies.filter(function(b){var v=String(b.o[o[0]]);return ivh?/^[012]$/.test(v):v==='1'||v==='2'}),yes=rec.filter(function(b){return String(b.o[o[0]])===(ivh?'2':'1')}).length,p=rec.length?r_(100*yes/rec.length,1):0;
+    return [o[1],p,p+'%',p+'% ('+yes+' of '+rec.length+' with data)']});
+  var seqRows=SEQ.o.map(function(o){var n=babies.filter(function(b){return String(b.seq)===String(o[0])}).length;return [o[1],n]});
+  var unk=babies.filter(function(b){return b.seq===''||b.seq==null}).length;seqRows.push(['Not yet known',unk]);
+  var comp={};M.sections.forEach(function(s){comp[s[0]]=[0,0]});
+  babies.forEach(function(b){Object.keys(b.comp).forEach(function(k){comp[k][0]+=b.comp[k][0];comp[k][1]+=b.comp[k][1]})});
+  scans.forEach(function(s){Object.keys(s.comp).forEach(function(k){comp[k][0]+=s.comp[k][0];comp[k][1]+=s.comp[k][1]})});
+  var compRows=M.sections.map(function(s){var c=comp[s[0]];var p=c[1]?Math.round(100*c[0]/c[1]):0;return [s[0],p,p+'%',p+'% ('+c[0]+' of '+c[1]+' fields)']});
+  return '<main><h1>Registry overview</h1><p class="sub">Live from the Google Sheet · '+D.babies.length+' babies · '+D.scans.length+' scan rows in total</p>'+filters+
+   '<div class="grid kpis" style="grid-template-columns:repeat(5,1fr);margin-bottom:16px">'+kpis.map(function(k){return '<div class="card kpi"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'</div><div class="d">'+esc(k[2])+'</div></div>'}).join('')+'</div>'+
+   threeBoxes(babies)+
+   '<div class="grid two" style="grid-template-columns:1.5fr 1fr;margin-bottom:16px"><div class="card"><h3>Echo scans per month</h3><p class="hint">Scan rows by Scan_Date'+(scans.length-dated.length?' · '+(scans.length-dated.length)+' without a date not shown':'')+'</p>'+(mv.length?vbar(mv,ml):'<div class="empty">No scan dates yet</div>')+'</div>'+
+   '<div class="card"><h3>Scans by indication</h3><p class="hint">Indication field · a scan with several indications counts once for each</p>'+(indRows.length?hbar(indRows,{lw:170}):'<div class="empty">No scans</div>')+'</div></div>'+
+   '<div class="grid two" style="grid-template-columns:1fr 1fr;margin-bottom:16px"><div class="card"><h3>Outcomes &amp; treatments</h3><p class="hint">% of babies with the field recorded · hover for n</p>'+hbar(outRows,{lw:170,max:100})+'</div>'+
+   '<div class="card"><h3>iNO and inotropes: which came first</h3><p class="hint">Babies by iNO_Inotrope_Sequence (worked out from the two start ages)</p>'+hbar(seqRows,{lw:250})+'</div></div>'+
+   '<div class="grid two" style="grid-template-columns:1fr 1fr"><div class="card"><h3>Data completeness by section</h3><p class="hint">% of applicable fields filled · darker = more complete · hidden (not applicable) fields not counted</p>'+hbar(compRows,{lw:150,max:100,color:seqColor})+'</div>'+
+   '<div class="card"><h3>Recent activity</h3><p class="hint">From the Audit sheet</p>'+(D.recent.length?'<table><tr><th>When</th><th>User</th><th>MRN</th><th>Scan</th><th>Action</th></tr>'+D.recent.map(function(r){return '<tr><td>'+esc(r.when)+'</td><td>'+esc(r.user)+'</td><td>'+esc(r.mrn)+'</td><td>'+esc(r.scan)+'</td><td>'+esc(r.action)+'</td></tr>'}).join('')+'</table>':'<div class="empty">No activity yet</div>')+'</div></div></main>'}
+function bindDash(){var F=S.dashF,set=function(k,id){var el=$(id);if(el)el.onchange=function(){F[k]=el.value;render()}};
+  set('from','#ff');set('to','#ft');set('ind','#fi');set('ga','#fg');
+  if($('#fr'))$('#fr').onclick=function(){S.dashF={from:'',to:'',ind:'',ga:'',echo:''};render()};
+  if($('#nb'))$('#nb').onclick=newBaby;bindBoxes()}
+
+/* ---------- dashboard: patients by year, deficiencies, summary charts ---------- */
+function outcomeOf(b){var o=b.o,st=String(o.Discharge_Status);
+  if(String(o.Discharged)==='1')return st==='1'?['Discharged home','ok']:st==='2'?['Transferred','t']:st==='3'?['Deceased','c']:st==='4'?['Other: '+(o.Discharge_Status_Other||'—'),'n']:['Discharged','ok'];
+  if(String(o.Mortality)==='1')return ['Deceased','c'];if(o.Discharge_Date)return ['Discharged','ok'];if(String(o.Discharged)==='2')return ['In hospital','w'];return ['Not recorded','n']}
+function diagOf(b){return (b.inds||[]).map(function(i){return optLabel(S.FM.Indication,i)}).join(', ')}
+function yearsList(babies){var cy=new Date().getFullYear(),mx=Math.max.apply(null,[cy].concat(babies.map(function(b){return b.year||0}))),ys=[];for(var y=2023;y<=mx;y++)ys.push(String(y));return ys}
+function threeBoxes(babies){
+  var ys=yearsList(babies),other=babies.filter(function(b){return !b.year||b.year<2023}).length;
+  if(!S.dyear)S.dyear=String(new Date().getFullYear());
+  var tabs=ys.map(function(y){return [y,y,babies.filter(function(b){return String(b.year)===y}).length]});
+  if(other)tabs.push(['other','Before 2023 / no date',other]);tabs.push(['all','All',babies.length]);
+  var inYear=babies.filter(function(b){return S.dyear==='all'||(S.dyear==='other'?(!b.year||b.year<2023):String(b.year)===S.dyear)})
+    .sort(function(a,b){return String(a.name||'~').localeCompare(String(b.name||'~'))||a.mrn.localeCompare(b.mrn)});
+  var box1='<div class="card"><h3>Patients by year</h3><p class="hint">Year of birth (DOB), or of the first scan if DOB is empty · click a row to open</p>'+
+   '<div class="ytabs">'+tabs.map(function(t){return '<a data-yr="'+t[0]+'" class="'+(S.dyear===t[0]?'on':'')+'">'+esc(t[1])+' <span>'+t[2]+'</span></a>'}).join('')+'</div>'+
+   '<div class="scrollbox">'+(inYear.length?'<table><tr><th>Patient name</th><th>MRN</th><th>Diagnosis</th><th>Echoes</th><th>Outcome</th></tr>'+inYear.map(function(b){var oc=outcomeOf(b);
+     return '<tr class="click" data-open="'+esc(b.mrn)+'"><td>'+(b.name?esc(b.name):'<span style="color:#8a94a3">—</span>')+'</td><td><b>'+esc(b.mrn)+'</b></td><td style="font-size:12.5px">'+(esc(diagOf(b))||'<span style="color:#8a94a3">—</span>')+'</td><td>'+b.nScans+'</td><td><span class="chip '+oc[1]+'">'+esc(oc[0])+'</span></td></tr>'}).join('')+'</table>':'<div class="empty">No patients in this year</div>')+'</div></div>';
+  var inc=babies.filter(function(b){return b.pct<100}).sort(function(a,b){return a.pct-b.pct});
+  var box2='<div class="card"><h3>Deficiencies — incomplete records <span class="chip '+(inc.length?'c':'ok')+'">'+inc.length+'</span></h3><p class="hint">Lowest completeness first · click to open the first incomplete section</p><div class="scrollbox">'+
+   (inc.length?inc.map(function(b){var top=b.missSec.slice().sort(function(x,y){return y[2]-x[2]}).slice(0,3).map(function(m){return (m[0]==='baby'?'':'Scan '+m[0]+' · ')+m[1]+' ('+m[2]+')'}).join(', ');
+     return '<div class="defi" data-def="'+esc(b.mrn)+'"><div style="display:flex;gap:8px;align-items:center"><b>'+esc(b.mrn)+'</b><span style="color:#5b6675;font-size:12.5px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(b.name||'')+'</span><span class="bar"><i style="width:'+b.pct+'%"></i></span><span style="font-size:12px;width:34px;text-align:right">'+b.pct+'%</span></div>'+
+     '<div style="font-size:12px;color:#5b6675;margin-top:3px">'+b.miss.length+' fields missing · '+esc(top)+'</div></div>'}).join(''):'<div class="empty">All records are complete ✓</div>')+'</div></div>';
+  // charts
+  var all=S.meta.fields.concat(S.meta.extra),c1=ys.map(function(y){var yb=babies.filter(function(b){return String(b.year)===y}),done=yb.filter(function(b){return b.pct>=95}).length;return [y,done,done+' / '+yb.length,done+' of '+yb.length+' babies complete (≥95%)']});
+  var cnt={};babies.forEach(function(b){b.miss.forEach(function(i){cnt[i]=(cnt[i]||0)+1})});
+  var c2=Object.keys(cnt).map(function(i){var f=all[i];return [label(f)+' · '+f.s,cnt[i],null,label(f)+' ('+f.s+'): missing in '+cnt[i]+' babies']}).sort(function(a,b){return b[1]-a[1]}).slice(0,10);
+  var dc={};babies.forEach(function(b){(b.inds||[]).forEach(function(i){dc[i]=(dc[i]||0)+1})});
+  var c3=Object.keys(dc).map(function(i){return [optLabel(S.FM.Indication,i),dc[i],null,optLabel(S.FM.Indication,i)+': '+dc[i]+' babies']}).sort(function(a,b){return b[1]-a[1]}).slice(0,10);
+  var y1=function(b,k){return String(b.o[k])==='1'},n2=function(b,k){return String(b.o[k])==='2'};
+  var c4=[['iNO (any)',babies.filter(function(b){return y1(b,'Nitric_Oxide')}).length],['Inotropes (any)',babies.filter(function(b){return y1(b,'Inotropes')}).length],
+    ['iNO only',babies.filter(function(b){return y1(b,'Nitric_Oxide')&&n2(b,'Inotropes')}).length],['Inotropes only',babies.filter(function(b){return y1(b,'Inotropes')&&n2(b,'Nitric_Oxide')}).length],
+    ['Both iNO + inotropes',babies.filter(function(b){return y1(b,'Nitric_Oxide')&&y1(b,'Inotropes')}).length],['Neither',babies.filter(function(b){return n2(b,'Nitric_Oxide')&&n2(b,'Inotropes')}).length]]
+    .map(function(r){return [r[0],r[1],null,r[0]+': '+r[1]+' babies']});
+  var c5=S.meta.drugs.map(function(d){var n=babies.filter(function(b){return b.drugs.indexOf(d[0])>-1}).length;return [d[0],n,null,d[0]+': '+n+' babies']}).sort(function(a,b){return b[1]-a[1]});
+  var mini=function(t,h,rows,lw){return '<div class="mini"><h4>'+t+'</h4><p class="hint">'+h+'</p>'+(rows.length&&rows.some(function(r){return r[1]>0})?hbar(rows,{lw:lw||150,w:520}):'<div class="empty" style="padding:20px">No data yet</div>')+'</div>'};
+  var box3='<div class="card" style="margin-bottom:16px"><h3>Summary charts</h3><p class="hint">Babies matching the filters above · hover a bar for details</p><div class="minis">'+
+   mini('Completed cases per year','Babies with ≥95% of fields filled (label: complete / total)',c1,70)+
+   mini('10 most frequent deficiencies','Fields most often left empty (number of babies)',c2,230)+
+   mini('Most common diagnoses','From scan indications (number of babies)',c3,170)+
+   mini('iNO and inotropes use','Separate and together (number of babies)',c4,150)+
+   mini('Most frequently used inotropes','Drug marked “Used” (number of babies)',c5,120)+'</div></div>';
+  var bm={};babies.forEach(function(b){bm[b.mrn]=1});
+  var nx=(S.dash.next||[]).filter(function(n){return bm[n.mrn]});
+  var boxN='<div class="card"><h3>Next scan <span class="chip t">'+nx.length+'</span></h3><p class="hint">Booked next echo · soonest first · click to open</p><div class="scrollbox">'+
+   (nx.length?'<table><tr><th>Name</th><th>MRN</th><th>Date</th></tr>'+nx.map(function(n){var od=n.left<0;
+     return '<tr class="click" data-next="'+esc(n.mrn)+'" data-scan="'+esc(n.scan)+'"><td>'+(n.name?esc(n.name):'<span style="color:#8a94a3">—</span>')+'</td><td><b>'+esc(n.mrn)+'</b></td><td style="white-space:nowrap"><span class="chip '+(od?'c':n.left<=7?'w':'n')+'">'+esc(n.date.slice(8,10)+'/'+n.date.slice(5,7)+'/'+n.date.slice(0,4))+'</span></td></tr>'}).join('')+'</table>':'<div class="empty">No next scans booked</div>')+'</div></div>';
+  return '<div class="grid three" style="grid-template-columns:1.3fr .8fr 1fr;margin-bottom:16px">'+box1+boxN+box2+'</div>'+box3}
+function bindBoxes(){$$('[data-yr]').forEach(function(a){a.onclick=function(){S.dyear=a.dataset.yr;rerender()}});
+  $$('[data-open]').forEach(function(tr){tr.onclick=function(){openRecord(tr.dataset.open)}});
+  $$('[data-next]').forEach(function(tr){tr.onclick=function(){openRecord(tr.dataset.next,tr.dataset.scan)}});
+  $$('[data-def]').forEach(function(el){el.onclick=function(){var b=S.dash.babies.filter(function(x){return x.mrn===el.dataset.def})[0],m=b&&b.missSec.slice().sort(function(x,y){return y[2]-x[2]})[0];openRecord(el.dataset.def,m?m[0]:null,m?m[1]:null)}})}
+
+/* ======================= records ======================= */
+function recordsView(){
+  var top='<main><h1>Records</h1><p class="sub">One baby per row · each baby can have several echo scans</p><div class="filters"><input id="rs" placeholder="Search MRN or name…" value="'+esc(S.search)+'" style="width:260px"><span style="flex:1"></span>'+(canEdit()?'<button class="btn p" id="nb">+ New baby</button>':'')+'</div>';
+  if(!S.records)return top+'<div class="empty"><span class="spin"></span> Loading…</div></main>';
+  var rows=S.records.filter(function(r){return !S.search||(r.mrn+' '+(r.name||'')).toLowerCase().indexOf(S.search.toLowerCase())>-1})
+    .sort(function(a,b){return (b.lastScan||'').localeCompare(a.lastScan||'')||a.mrn.localeCompare(b.mrn)});
+  if(!rows.length)return top+'<div class="card empty">'+(S.records.length?'No MRN matches “'+esc(S.search)+'”.':'No records yet.')+'</div></main>';
+  return top+'<div class="card" style="padding:0;overflow-x:auto"><table><tr><th>MRN</th><th>Patient name</th><th>GA</th><th>BW (g)</th><th>Sex</th><th>Scans</th><th>Last scan</th><th>Last indication</th><th>Completeness</th><th>Status</th></tr>'+
+  rows.slice(0,500).map(function(r){return '<tr class="click" data-m="'+esc(r.mrn)+'"><td><b>'+esc(r.mrn)+'</b></td><td>'+esc(r.name||'')+'</td><td>'+esc(r.ga)+'</td><td>'+esc(r.bw)+'</td><td>'+esc(optLabel(S.FM.Gender,r.sex))+'</td><td>'+r.scans+'</td><td>'+esc(r.lastScan)+'</td><td>'+esc(String(r.lastInd||'').split(/\s*,\s*/).filter(String).map(function(x){return optLabel(S.FM.Indication,x)}).join(', '))+'</td>'+
+  '<td><span class="bar"><i style="width:'+r.complete+'%"></i></span> <span style="font-size:12px;color:#5b6675">'+r.complete+'%</span></td><td>'+(String(r.status)==='1'?'<span class="chip w">✎ Draft</span> ':String(r.status)==='2'?'<span class="chip ok">Final</span> ':'')+(r.complete>=95?'<span class="chip ok">✓ Complete</span>':r.complete>=60?'<span class="chip w">● In progress</span>':'<span class="chip c">! Incomplete</span>')+'</td></tr>'}).join('')+'</table></div>'+(rows.length>500?'<p class="hint">Showing 500 of '+rows.length+' — search to narrow.</p>':'')+'</main>'}
+function bindRecords(){var s=$('#rs');if(s){s.oninput=function(){S.search=s.value;var p=s.selectionStart;render();var n=$('#rs');n.focus();n.setSelectionRange(p,p)}}
+  if($('#nb'))$('#nb').onclick=newBaby;$$('tr[data-m]').forEach(function(tr){tr.onclick=function(){openRecord(tr.dataset.m)}})}
+function newBaby(){modal('<h3>New baby</h3><div class="f"><label>MRN</label><input id="nm" autofocus></div><div class="err" id="ne"></div>',[{t:'Cancel',v:null},{t:'Create',cls:'p',v:function(){return $('#nm').value.trim()}}]).then(function(m){
+  if(!m)return;call('createBaby',S.token,m).then(function(r){toast('Record created');showRecord(r,'baby','Demographics')}).catch(fail)})}
+function openRecord(mrn,scan,sec){leaveEntry().then(function(ok){if(!ok)return;toast('Opening '+mrn+'…',1200);call('getRecord',S.token,mrn).then(function(r){
+  if(scan==='baby')showRecord(r,'baby',sec||'Demographics');
+  else if(scan&&r.scans.some(function(s){return String(s.Scan_No)===String(scan)}))showRecord(r,String(scan),sec||'Lines & appointments');else showRecord(r,'baby','Demographics')}).catch(fail)})}
+function showRecord(r,tab,sec){S.rec=r;S.dirty={baby:{},scans:{}};S.tab=tab||'baby';S.sec=sec||'Demographics';S.view='entry';render()}
+
+/* ======================= entry: values, calcs, gates ======================= */
+function scanObj(n){return S.rec.scans.filter(function(s){return String(s.Scan_No)===String(n)})[0]}
+function ctxScan(){return S.tab==='baby'?S.rec.scans[S.rec.scans.length-1]:scanObj(S.tab)}
+function getV(name,scan){var f=S.FM[name];if(!f)return '';if(f.l==='baby')return S.rec.baby[name];var s=scan||ctxScan();return s?s[name]:''}
+function setV(name,v,scan){var f=S.FM[name];if(f.l==='baby'){S.rec.baby[name]=v;S.dirty.baby[name]=v}else{var s=scan||ctxScan();s[name]=v;var k=String(s.Scan_No);(S.dirty.scans[k]=S.dirty.scans[k]||{})[name]=v}}
+function visible(name,scan){var g=S.meta.gates[name],guard=0;while(g&&guard++<5){if(String(getV(g[0],scan))!==String(g[1]))return false;g=S.meta.gates[g[0]]}return true}
+function sequence(no,ino,noH,inoH){var gap=(no===1&&ino===1&&noH!=null&&inoH!=null)?r_(noH-inoH,1):null,code=null;
+  if(no===1&&ino===2)code=1;else if(no===2&&ino===1)code=2;else if(no===2&&ino===2)code=6;else if(gap!=null)code=Math.abs(gap)<=1?5:gap<0?3:4;return {code:code,gap:gap}}
+/* same rules as applyCalcs_() in Code.gs */
+/* same rules as applyCalcs_() in Code.gs: a stored calculated value is only recalculated when one of its inputs was edited */
+function calcs(){var B=S.rec.baby,CB=S.dirty.baby,g=function(k){return num(B[k])},
+  mk=function(O,CH){return function(k,v,inputs){v=(v==null||(typeof v==='number'&&!isFinite(v)))?'':v;var cur=O[k];
+    if(cur!==''&&cur!=null&&!inputs.some(function(n){return n in CH}))return;if(v==='')return;O[k]=v}},
+  setc=mk(B,CB),fill=function(k,v){if((B[k]===''||B[k]==null)&&v!=null&&isFinite(v)){B[k]=v;S.dirty.baby[k]=v}};
+  S.meta.ino.times.forEach(function(t){var p='iNO_'+t+'_',map=g(p+'MAP'),fi=g(p+'FiO2'),pa=g(p+'PaO2'),sp=g(p+'SpO2');
+    setc(p+'OI',map!=null&&fi!=null&&pa?r_(map*fi/pa,1):null,[p+'MAP',p+'FiO2',p+'PaO2']);setc(p+'OSI',map!=null&&fi!=null&&sp?r_(map*fi/sp,1):null,[p+'MAP',p+'FiO2',p+'SpO2']);
+    setc(p+'PaO2_FiO2',pa!=null&&fi?Math.round(pa/(fi/100)):null,[p+'PaO2',p+'FiO2'])});
+  if(g('iNO_Start_Age_hours')!=null)fill('iNO_Start_Age_days',r_(g('iNO_Start_Age_hours')/24,1));
+  if(g('Inotropes')===1){var used=S.meta.drugs.filter(function(d){return g(d[0]+'_Used')===1}).length;if(used)fill('Number_of_Inotropes',used)}
+  var dd=function(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)},isD=function(x){return /^\d{4}-\d{2}-\d{2}$/.test(x||'')},st=[],en=[],open=false,vis=null,dateIn=[],doseIn=[];
+  S.meta.drugs.forEach(function(d){var a=B[d[3]],b=B[d[4]];dateIn.push(d[3],d[4]);doseIn.push(d[0]+'_Max_Dose_'+(d[0]==='Vasopressin'?'mIU':'mcg')+'_per_kg_per_min');
+    if(isD(a)&&(B[d[0]+'_Used']===''||B[d[0]+'_Used']==null)){B[d[0]+'_Used']=1;S.dirty.baby[d[0]+'_Used']=1}
+    setc(d[2][8],isD(a)&&isD(b)?dd(a,b)+1:null,[d[3],d[4]]);if(isD(a)){st.push(Date.parse(a));if(isD(b))en.push(Date.parse(b));else open=true}});
+  setc('Inotrope_Duration_days',st.length&&!open?Math.round((Math.max.apply(null,en)-Math.min.apply(null,st))/864e5)+1:null,dateIn);
+  [1,1,100,100,10,10].forEach(function(k,i){var x=g(doseIn[i]);if(x!=null)vis=(vis||0)+k*x});
+  setc('Max_Vasoactive_Inotropic_Score',vis==null?null:r_(vis,1),doseIn);
+  var sev=g('BPD_Severity');setc('BPD_Moderate_or_Severe',sev===2||sev===3?1:sev===1||g('BPD')===2?2:null,['BPD_Severity','BPD']);
+  setc('Length_of_Stay_days',g('Discharged')===1&&isD(B.DOB)&&isD(B.Discharge_Date)?dd(B.DOB,B.Discharge_Date):null,['Discharged','DOB','Discharge_Date']);
+  if(g('Discharge_Status')===3)fill('Mortality',1);
+  var q=sequence(g('Nitric_Oxide'),g('Inotropes'),g('iNO_Start_Age_hours'),g('Inotrope_Start_Age_hours')),sin=['Nitric_Oxide','Inotropes','iNO_Start_Age_hours','Inotrope_Start_Age_hours'];
+  setc('iNO_minus_Inotrope_Start_hours',q.gap,sin);
+  if(q.code&&String(B.iNO_Inotrope_Sequence)!==String(q.code)&&(B.iNO_Inotrope_Sequence===''||B.iNO_Inotrope_Sequence==null||sin.some(function(n){return n in CB}))){B.iNO_Inotrope_Sequence=q.code;S.dirty.baby.iNO_Inotrope_Sequence=q.code}
+  S.rec.scans.forEach(function(s){var n=function(k){return num(s[k])},CH=Object.assign({},CB,S.dirty.scans[String(s.Scan_No)]||{}),sc=mk(s,CH);
+    var wt=n('Weight_at_Scan_g')||num(B.Birth_Weight_g),hr=n('Heart_Rate'),vo=function(d,v){return d&&v!=null&&hr&&wt?Math.round(Math.PI*Math.pow(d/20,2)*v*hr/(wt/1000)):null},vin=['Heart_Rate','Weight_at_Scan_g','Birth_Weight_g'];
+    sc('LVO_ml_kg_day',vo(n('LVOT_Diameter_mm'),n('LV_VTI_Ao')),vin.concat(['LVOT_Diameter_mm','LV_VTI_Ao']));sc('RVO_ml_kg_day',vo(n('RVOT_Diameter_mm'),n('RV_VTI_PA')),vin.concat(['RVOT_Diameter_mm','RV_VTI_PA']));
+    sc('PAAT_RVET_Ratio',n('PAAT')!=null&&n('RVET')?r_(n('PAAT')/n('RVET'),2):null,['PAAT','RVET']);
+    sc('PDA_SD_Gradient_Ratio',n('PDA_Systolic_Gradient')!=null&&n('PDA_Diastolic_Gradient')?r_(n('PDA_Systolic_Gradient')/n('PDA_Diastolic_Gradient'),2):null,['PDA_Systolic_Gradient','PDA_Diastolic_Gradient']);
+    if((s.Age_at_Scan_days===''||s.Age_at_Scan_days==null)&&/^\d{4}-/.test(B.DOB||'')&&/^\d{4}-/.test(s.Scan_Date||'')){var d=Math.round((new Date(s.Scan_Date)-new Date(B.DOB))/864e5);if(d>=0)setV('Age_at_Scan_days',d,s)}});
+  return q}
+function check(f,v){ // returns [level,msg]
+  if(v===''||v==null)return null;
+  if(f.t==='number'){var n=Number(String(v).replace(',','.'));if(isNaN(n))return ['e','Numbers only'];if(f.r&&(n<f.r[0]||n>f.r[1]))return ['w','Outside '+f.r[0]+'–'+f.r[1]+' — please check'];}
+  if(f.n==='Gestational_Age'){if(!/^\d{2}(\s*\+\s*[0-6])?$|^\d{2}\.\d+$/.test(String(v)))return ['w','Use weeks or weeks+days, e.g. 27+3'];var w=parseInt(v,10);if(w<20||w>44)return ['w','Outside 20–44 weeks'];}
+  return null}
+
+/* ======================= entry: rendering ======================= */
+var LONG={History:1,Overall_Impression:1,Recommendations:1,Study_Comment:1,Hypotension_Cause_Other_Specify:1};
+var TIMING=['Nitric_Oxide','Inotropes','iNO_Start_Age_hours','Inotrope_Start_Age_hours','iNO_Inotrope_Sequence','iNO_minus_Inotrope_Start_hours'];
+function control(f,v,ro){
+  var id='f_'+f.n;
+  if(f.n==='MRN'||f.n==='Scan_No')return '<input readonly value="'+esc(v)+'">';
+  if(f.t==='calc')return '<input readonly id="'+id+'" data-calc="'+f.n+'" value="'+esc(v)+'" placeholder="auto">';
+  if(f.cb)return '<label class="cbx"><input type="checkbox" data-cb="'+f.n+'"'+(String(v)==='1'?' checked':'')+(ro?' disabled':'')+'> Yes — book the next echo scan</label>';
+  if(f.t==='select'&&f.multi){var cur=String(v||'').split(/\s*,\s*/).filter(String);return ddMulti('m:'+f.n,f.o.map(function(o){return [o[0],o[0]+' · '+o[1],cur.indexOf(String(o[0]))>-1]}),ro)}
+  if(f.t==='select'&&f.o.length===2&&/^Yes/.test(f.o[0][1])&&/^No/.test(f.o[1][1]))return '<div class="seg'+(ro?' dis':'')+'" data-seg="'+f.n+'">'+f.o.map(function(o){return '<b data-v="'+o[0]+'" class="'+(String(v)===String(o[0])?'on':'')+'">'+o[0]+' · '+esc(o[1])+'</b>'}).join('')+'</div>';
+  if(f.t==='select')return '<select data-f="'+f.n+'" id="'+id+'"'+(ro?' disabled':'')+'><option value="">— select —</option>'+f.o.map(function(o){return '<option value="'+o[0]+'"'+(String(v)===String(o[0])?' selected':'')+'>'+esc(o[0]+' = '+o[1])+'</option>'}).join('')+'</select>';
+  if(LONG[f.n])return '<textarea data-f="'+f.n+'" id="'+id+'"'+(ro?' readonly':'')+'>'+esc(v)+'</textarea>';
+  if(f.t==='date')return '<input type="date" data-f="'+f.n+'" id="'+id+'" value="'+esc(v)+'"'+(ro?' readonly':'')+'>';
+  return '<input data-f="'+f.n+'" id="'+id+'" value="'+esc(v)+'"'+(f.t==='number'?' inputmode="decimal"':'')+(ro?' readonly':'')+'>'}
+function ddMulti(key,opts,ro){var sel=opts.filter(function(o){return o[2]}).map(function(o){return o[1].replace(/^\d+ · /,'')});
+  return '<div class="dd" data-dd="'+esc(key)+'"><button type="button" class="ddb"'+(ro?' disabled':'')+'>'+(sel.length?esc(sel.join(', ')):'<span style="color:#8a94a3">— select one or more —</span>')+'</button><div class="ddp">'+
+  opts.map(function(o){return '<label><input type="checkbox" value="'+esc(o[0])+'"'+(o[2]?' checked':'')+'> '+esc(o[1])+'</label>'}).join('')+'</div></div>'}
+var CAUSE_LAB={Hypotension_Cause_PHTN:'PHTN',Hypotension_Cause_Sepsis:'Sepsis',Hypotension_Cause_Hypovolemia:'Hypovolaemia',Hypotension_Cause_Cardiac:'Cardiac',Hypotension_Cause_Airleak:'Air leak',Hypotension_Cause_Other:'Other'};
+function causeHTML(){var cols=Object.keys(CAUSE_LAB),ro=!canEdit();
+  return '<div class="f wide"><label>Causes of hypotension</label><div class="h">Choose all that apply · saved to the 6 Hypotension_Cause_… columns (1 = Yes, 2 = No)</div>'+ddMulti('cause',cols.map(function(c){return [c,CAUSE_LAB[c],String(getV(c))==='1']}),ro)+'</div>'}
+function fieldHTML(f){var v=getV(f.n),c=check(f,v),ro=!canEdit();
+  var hint=f.hint||(f.flag?'Number (row-2 label in the Excel file looks shifted)':(f.t==='select'||f.cb?'':f.d));
+  return '<div class="f'+(LONG[f.n]?' wide':'')+(c?(c[0]==='e'?' bad':' warn'):'')+'" id="w_'+f.n+'"><label>'+esc(label(f))+(f.x?' <span class="chip t">new</span>':'')+'</label><div class="h" title="'+esc(f.d)+'">'+esc(hint)+'</div>'+control(f,v,ro)+
+  '<div class="msg '+(c?c[0]:'')+'" id="m_'+f.n+'">'+(c?esc(c[1]):'')+'</div></div>'}
+function fieldsHTML(list){var vis=list.filter(function(f){return !f.hide&&visible(f.n)}),cause=false;
+  return vis.length?'<div class="fields">'+vis.map(function(f){if(f.grp==='hypocause'){if(cause)return '';cause=true;return causeHTML()}return fieldHTML(f)}).join('')+'</div>':''}
+function gridCell(name,ro){var f=S.FM[name],v=getV(name),vis=visible(name),c=check(f,v);
+  return '<td><input data-f="'+name+'" id="f_'+name+'" value="'+esc(v)+'" inputmode="decimal" title="'+esc(name)+'"'+(f.t==='calc'?' readonly data-calc="'+name+'"':'')+(!vis||ro?' disabled':'')+' class="'+(c?(c[0]==='e'?'bad':'warn'):'')+'"></td>'}
+function gridDate(name,ro){var v=getV(name),vis=visible(name);return '<td><input type="date" data-f="'+name+'" id="f_'+name+'" value="'+esc(v)+'"'+(!vis||ro?' disabled':'')+'></td>'}
+function inoGrid(){var I=S.meta.ino,ro=!canEdit(),lab={Pre:'Pre-iNO'};
+  return '<h3 class="subh">Blood gas &amp; haemodynamics after starting iNO</h3><p class="hint">OI = MAP × FiO₂(%) ÷ PaO₂ · OSI = MAP × FiO₂(%) ÷ SpO₂ · PaO₂/FiO₂ fill themselves</p><div class="ts"><table><tr><th>Parameter</th>'+I.times.map(function(t){return '<th>'+(lab[t]||t.replace('h',' h'))+'</th>'}).join('')+'</tr>'+
+  '<tr class="run"><td>Inotropes running?</td>'+I.times.map(function(t){return '<td id="run_'+t+'"></td>'}).join('')+'</tr>'+
+  I.params.map(function(p){var calc=['OI','OSI','PaO2_FiO2'].indexOf(p)>-1;return '<tr><td>'+esc(human(p))+(calc?' <span class="chip n">auto</span>':'')+'</td>'+I.times.map(function(t){return gridCell('iNO_'+t+'_'+p,ro)}).join('')+'</tr>'}).join('')+'</table></div>'}
+function hypoGrid(){var H=S.meta.hypo,ro=!canEdit();
+  return '<h3 class="subh">Vital signs after starting hypotension treatment</h3><div class="ts"><table><tr><th>Parameter</th>'+H.times.map(function(t){return '<th>'+(t==='t0'?'t0':t.slice(1).replace('h',' h'))+'</th>'}).join('')+'</tr>'+
+  H.params.map(function(p){return '<tr><td>'+p+'</td>'+H.times.map(function(t){return gridCell('Hypo_'+p+'_'+t,ro)}).join('')+'</tr>'}).join('')+'</table></div>'}
+function drugGrid(){var ro=!canEdit();
+  return '<h3 class="subh">Vasoactive drugs</h3><p class="hint">Doses: initial, maximum, then 6–72 h after the drug started · days = end date − start date + 1 · VIS uses the maximum doses</p><div class="ts"><table class="drug" style="min-width:1000px"><tr><th>Drug</th><th>Used</th><th>Initial</th><th>Max</th><th>6 h</th><th>12 h</th><th>24 h</th><th>48 h</th><th>72 h</th><th>Start date</th><th>End date</th><th>Days <span class="chip n">auto</span></th></tr>'+
+  S.meta.drugs.map(function(d){var u=d[2][0],v=getV(u);return '<tr><td>'+esc(d[0])+' <span style="color:#8a94a3;font-weight:400;font-size:11px">'+esc(d[1])+'</span></td><td><div class="seg'+(ro?' dis':'')+'" data-seg="'+u+'" style="width:100px"><b data-v="1" class="'+(String(v)==='1'?'on':'')+'">Yes</b><b data-v="2" class="'+(String(v)==='2'?'on':'')+'">No</b></div></td>'+
+  d[2].slice(1,8).map(function(c){return gridCell(c,ro)}).join('')+gridDate(d[3],ro)+gridDate(d[4],ro)+gridCell(d[2][8],ro)+'</tr>'}).join('')+'</table></div>'}
+function timingCard(){var no=getV('Nitric_Oxide'),ino=getV('Inotropes'),q=sequence(num(no),num(ino),num(getV('iNO_Start_Age_hours')),num(getV('Inotrope_Start_Age_hours')));
+  var list=['Nitric_Oxide','iNO_Start_Age_hours','Inotropes','Inotrope_Start_Age_hours'].map(function(n){return S.FM[n]}).filter(function(f){return visible(f.n)});
+  var seqF=S.FM.iNO_Inotrope_Sequence,sv=getV('iNO_Inotrope_Sequence');
+  var seqCtl='<div class="f"><label>iNO Inotrope Sequence <span class="chip t">new</span>'+(q.code?' <span class="chip n">auto</span>':'')+'</label><div class="h">'+(q.code?'Worked out from the answers above':'Enter both start ages, or choose manually')+'</div><select data-f="iNO_Inotrope_Sequence" id="f_iNO_Inotrope_Sequence"'+(q.code||!canEdit()?' disabled':'')+'><option value="">— select —</option>'+
+    seqF.o.map(function(o){return '<option value="'+o[0]+'"'+(String(sv)===String(o[0])?' selected':'')+'>'+esc(o[0]+' = '+o[1])+'</option>'}).join('')+'</select></div>';
+  return '<div class="timing"><h4>iNO and inotropes — timing</h4><p class="hint">A baby can have iNO without inotropes, inotropes without iNO, or both — in either order. Shared between the iNO and Inotropes sections.</p>'+
+   '<div class="fields">'+list.map(fieldHTML).join('')+seqCtl+fieldHTML(S.FM.iNO_minus_Inotrope_Start_hours)+'</div><div id="tl" style="margin-top:12px"></div></div>'}
+function timeline(){var el=$('#tl');if(!el)return;var noH=num(getV('Nitric_Oxide'))===1?num(getV('iNO_Start_Age_hours')):null,inH=num(getV('Inotropes'))===1?num(getV('Inotrope_Start_Age_hours')):null;
+  var noD=num(getV('Nitric_Oxide_Duration_days')),inD=num(getV('Inotrope_Duration_days'));
+  if(noH==null&&inH==null){el.innerHTML='';return}
+  var bars=[];if(noH!=null)bars.push(['iNO',noH,noD!=null?noD*24:null,'#257de0']);if(inH!=null)bars.push(['Inotropes',inH,inD!=null?inD*24:null,'#f47230']);
+  var end=Math.max.apply(null,bars.map(function(b){return b[1]+(b[2]||24)})),w=Math.max(el.clientWidth,320),lw=90,sc=function(h){return lw+(w-lw-20)*h/(end||1)};
+  el.innerHTML='<svg width="100%" viewBox="0 0 '+w+' '+(bars.length*30+26)+'">'+bars.map(function(b,i){var y=i*30,x=sc(b[1]),x2=sc(b[1]+(b[2]||24));
+   return '<text x="'+(lw-8)+'" y="'+(y+15)+'" text-anchor="end" font-size="12" fill="#5b6675">'+b[0]+'</text><rect x="'+x+'" y="'+(y+3)+'" width="'+Math.max(x2-x,4)+'" height="16" rx="4" fill="'+b[3]+'"'+(b[2]==null?' opacity=".35"':'')+'/><text x="'+(x+4)+'" y="'+(y+15)+'" font-size="11" fill="#fff" font-weight="600">'+b[1]+' h'+(b[2]==null?' (duration not entered)':'')+'</text>'}).join('')+
+   '<line x1="'+lw+'" x2="'+(w-20)+'" y1="'+(bars.length*30+4)+'" y2="'+(bars.length*30+4)+'" stroke="#cfd7e1"/><text x="'+lw+'" y="'+(bars.length*30+20)+'" font-size="10" fill="#8a94a3">0 h (birth)</text><text x="'+(w-20)+'" y="'+(bars.length*30+20)+'" font-size="10" fill="#8a94a3" text-anchor="end">'+Math.round(end)+' h</text></svg>'}
+function runRow(){var I=S.meta.ino,noH=num(getV('iNO_Start_Age_hours')),ino=num(getV('Inotropes')),inH=num(getV('Inotrope_Start_Age_hours')),inD=num(getV('Inotrope_Duration_days'));
+  I.times.forEach(function(t){var el=$('#run_'+t);if(!el)return;var off=t==='Pre'?0:parseInt(t,10),txt='?';
+    if(ino===2)txt='–';else if(ino===1&&noH!=null&&inH!=null){var at=noH+off;txt=(at>=inH&&(inD==null||at<=inH+inD*24))?'<span class="yes">✓ yes</span>':'–'}
+    el.innerHTML=txt})}
+
+function entryView(){var R=S.rec,M=S.meta,base=S.tab==='baby'?'baby':'scan';
+  if(!R)return '<main></main>';
+  var secs=M.sections.filter(function(s){return s[1]===base});if(!secs.some(function(s){return s[0]===S.sec}))S.sec=secs[0][0];
+  var sec=S.sec,fs=(M.layout[sec]||[]).map(function(n){return S.FM[n]}),body;
+  if(sec==='iNO'){body=timingCard()+fieldsHTML(fs.filter(function(f){return TIMING.indexOf(f.n)<0&&!/^iNO_(Pre|\d+h)_/.test(f.n)}))+(visible('iNO_Pre_MAP')?inoGrid():'')}
+  else if(sec==='Inotropes'){var dc={};M.drugs.forEach(function(d){d[2].concat([d[3],d[4]]).forEach(function(c){dc[c]=1})});body=timingCard()+fieldsHTML(fs.filter(function(f){return TIMING.indexOf(f.n)<0&&!dc[f.n]}))+(num(getV('Inotropes'))===1?drugGrid():'')}
+  else if(sec==='Hypotension'){body=fieldsHTML(fs.filter(function(f){return !/^Hypo_/.test(f.n)}))+(num(getV('Hypotension'))===1?hypoGrid():'')}
+  else body=fieldsHTML(fs);
+  var B=R.baby,pct=recordPct();
+  var nav=function(lbl,lvl){return '<div class="grp">'+lbl+'</div>'+M.sections.filter(function(s){return s[1]===lvl}).map(function(s){var c=secCount(s[0],lvl==='scan'?(S.tab==='baby'?ctxScan():scanObj(S.tab)):null);
+    return '<a data-sec="'+esc(s[0])+'" data-lvl="'+lvl+'" class="'+(s[0]===sec?'on':'')+'">'+esc(s[0])+'<span class="'+(c[1]&&c[0]===c[1]?'dn':'')+'">'+c[0]+'/'+c[1]+'</span></a>'}).join('')};
+  var sc=S.tab==='baby'?null:scanObj(S.tab);
+  return '<main><div class="recbar"><div><div style="font-size:11px;color:#8a94a3">MRN</div><div class="mrn">'+esc(R.mrn)+'</div></div>'+(B.Patient_Name?'<div style="font-weight:600;font-size:15px">'+esc(B.Patient_Name)+'</div>':'')+
+  (B.Gestational_Age!==''?'<span class="chip n">GA '+esc(B.Gestational_Age)+'</span>':'')+(B.Birth_Weight_g!==''?'<span class="chip n">BW '+esc(B.Birth_Weight_g)+' g</span>':'')+(B.Gender!==''?'<span class="chip n">'+esc(optLabel(S.FM.Gender,B.Gender))+'</span>':'')+
+  '<span class="chip '+(pct>=95?'ok':pct>=60?'w':'c')+'">'+pct+'% complete</span>'+(String(B.Record_Status)==='1'?'<span class="chip w">Draft</span>':String(B.Record_Status)==='2'?'<span class="chip ok">Final</span>':'')+
+  '<div class="tabs"><a data-tab="baby" class="'+(S.tab==='baby'?'on':'')+'">Baby record</a>'+R.scans.map(function(s){return '<a data-tab="'+s.Scan_No+'" class="'+(String(S.tab)===String(s.Scan_No)?'on':'')+'">Scan '+s.Scan_No+(s.Scan_Date?' · '+esc(String(s.Scan_Date).slice(8,10)+'/'+String(s.Scan_Date).slice(5,7)):'')+'</a>'}).join('')+(canEdit()?'<a id="addscan">+ New scan</a>':'')+'</div></div>'+
+  '<div class="entry"><div class="secnav">'+nav('Baby record (once per baby)','baby')+nav('Each echo scan','scan')+'</div>'+
+  '<div class="card"><div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1"><h3 style="font-size:17px">'+esc(sec)+'</h3><p class="hint">'+(base==='baby'?'Filled once per baby · copied onto every scan row of this MRN in the sheet':'Scan '+esc(sc.Scan_No)+' of '+R.scans.length+' · scans are renumbered by Scan_Date when saved')+'</p></div>'+
+  '</div>'+(body||'<div class="empty">Nothing to fill here — the answers above make these fields not applicable.</div>')+'</div></div></main>'+
+  '<div class="savebar">'+(isSuper()?'<button class="ibtn del" id="sdel" title="Delete this scan or the whole record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg> Delete</button><button class="ibtn" id="scan" title="Discard unsaved changes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg> Cancel</button><button class="ibtn" id="sdraft" title="Save and mark the record as Draft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg> Save as draft</button>':'')+'<span class="st" id="st">'+(canEdit()?'No unsaved changes':'Read-only access')+'</span><button class="btn g" id="prev">← Previous</button>'+(canEdit()?'<button class="btn g" id="sv" title="'+(isSuper()?'Save and mark the record as Final':'Save')+'">'+(isSuper()?'Save as final':'Save')+'</button><button class="btn p" id="svn">Save &amp; next →</button>':'<button class="btn p" id="svn">Next →</button>')+'</div>'}
+function secCount(sec,scan){var fs=S.meta.fields.concat(S.meta.extra).filter(function(f){return f.s===sec&&f.t!=='calc'&&!f.hide&&!f.cb}),a=0,t=0;
+  if(scan&&['PDA & Doppler','LV function','RV function & PH','Gradients'].indexOf(sec)>-1&&(String(scan.Echo_Data)==='2'||String(scan.Echo_Data)==='3'))return [0,0];
+  fs.forEach(function(f){if(!visible(f.n,scan))return;t++;var v=getV(f.n,scan);if(v!==''&&v!=null)a++});return [a,t]}
+function recordPct(){var a=0,t=0;S.meta.sections.forEach(function(s){if(s[1]==='baby'){var c=secCount(s[0]);a+=c[0];t+=c[1]}else S.rec.scans.forEach(function(sc){var c=secCount(s[0],sc);a+=c[0];t+=c[1]})});return t?Math.round(100*a/t):0}
+
+/* ======================= entry: events & saving ======================= */
+function markDirty(){var st=$('#st');if(st)st.innerHTML=isDirty()?'<b style="color:#9a5b00">● Unsaved changes</b> — saved automatically when you change section or tab':'No unsaved changes'}
+function refreshDerived(){var q=calcs();
+  $$('[data-calc]').forEach(function(el){var v=getV(el.dataset.calc);if(el.value!==String(v))el.value=v});
+  ['Birth_Year','iNO_Start_Age_days','Number_of_Inotropes','Age_at_Scan_days'].forEach(function(n){var el=$('#f_'+n);if(el&&document.activeElement!==el)el.value=getV(n)});
+  var sq=$('#f_iNO_Inotrope_Sequence');if(sq){sq.value=getV('iNO_Inotrope_Sequence');sq.disabled=!!q.code||!canEdit()}
+  timeline();runRow()}
+function onInput(el){var n=el.dataset.f,f=S.FM[n],v=el.value;if(f.t==='number')v=v.replace(',','.');setV(n,v);
+  var c=check(f,v),w=$('#w_'+n),m=$('#m_'+n);if(w){w.classList.remove('bad','warn');if(c)w.classList.add(c[0]==='e'?'bad':'warn')}
+  if(el.closest('.ts')){el.classList.remove('bad','warn');if(c)el.classList.add(c[0]==='e'?'bad':'warn')}
+  if(m){m.className='msg '+(c?c[0]:'');m.textContent=c?c[1]:''}
+  refreshDerived();markDirty()}
+function bindEntry(){if(!S.rec)return;
+  $$('[data-f]').forEach(function(el){if(el.readOnly)return;var tag=el.tagName;
+    if(tag==='SELECT'||el.type==='date'){el.onchange=function(){onInput(el);if(S.gateCtl[el.dataset.f]||/_Start_Date$/.test(el.dataset.f))rerender()}}else el.oninput=function(){onInput(el)};
+    if(S.gateCtl[el.dataset.f]&&tag==='INPUT')el.onchange=function(){rerender()}});
+  $$('[data-seg]').forEach(function(sg){$$('b',sg).forEach(function(b){b.onclick=function(){if(!canEdit())return;var n=sg.dataset.seg,v=b.classList.contains('on')?'':b.dataset.v;setV(n,v===''?'':Number(v));
+    $$('b',sg).forEach(function(x){x.classList.toggle('on',x===b&&v!=='')});refreshDerived();markDirty();if(S.gateCtl[n]||/_Used$/.test(n))rerender()}})});
+  $$('[data-cb]').forEach(function(cb){cb.onchange=function(){setV(cb.dataset.cb,cb.checked?1:'');markDirty();rerender()}});
+  $$('.dd').forEach(function(dd){$('.ddb',dd).onclick=function(e){e.stopPropagation();var o=dd.classList.contains('open');$$('.dd.open').forEach(function(x){x.classList.remove('open')});if(!o)dd.classList.add('open')};
+    $('.ddp',dd).onclick=function(e){e.stopPropagation()};
+    $$('input',dd).forEach(function(cb){cb.onchange=function(){var key=dd.dataset.dd,vals=$$('input:checked',dd).map(function(x){return x.value});
+      if(key==='cause'){Object.keys(CAUSE_LAB).forEach(function(c){setV(c,vals.length?(vals.indexOf(c)>-1?1:2):'')})}
+      else setV(key.slice(2),vals.join(','));
+      var labs=$$('input:checked',dd).map(function(x){return x.parentNode.textContent.trim().replace(/^\d+ · /,'')});
+      $('.ddb',dd).innerHTML=labs.length?esc(labs.join(', ')):'<span style="color:#8a94a3">— select one or more —</span>';
+      markDirty();if(key==='cause'&&(cb.value==='Hypotension_Cause_Other'))rerender()}})});
+  $$('.secnav a').forEach(function(a){a.onclick=function(){var lvl=a.dataset.lvl,tab=lvl==='baby'?'baby':(S.tab==='baby'?String(ctxScan().Scan_No):S.tab);switchTo(tab,a.dataset.sec)}});
+  $$('.tabs a[data-tab]').forEach(function(a){a.onclick=function(){var t=a.dataset.tab,lvl=t==='baby'?'baby':'scan',cur=S.meta.sections.filter(function(s){return s[0]===S.sec})[0][1];
+    switchTo(t,cur===lvl?S.sec:(lvl==='baby'?'Demographics':'Scan details'))}});
+  if($('#addscan'))$('#addscan').onclick=function(){save(false).then(function(){return call('addScan',S.token,S.rec.mrn)}).then(function(r){S.rec=r;S.dirty={baby:{},scans:{}};S.tab=String(r.scans[r.scans.length-1].Scan_No);S.sec='Scan details';render();toast('Scan added')}).catch(fail)};
+  if($('#sdel'))$('#sdel').onclick=deleteDialog;
+  if($('#scan'))$('#scan').onclick=function(){if(!isDirty()){toast('No unsaved changes to cancel');return}
+    confirmBox('Discard unsaved changes?','Everything you changed since the last save in MRN <b>'+esc(S.rec.mrn)+'</b> will be undone.','Discard','d').then(function(ok){if(!ok)return;
+      call('getRecord',S.token,S.rec.mrn).then(function(r){S.rec=r;S.dirty={baby:{},scans:{}};if(S.tab!=='baby'&&!scanObj(S.tab))S.tab='baby';rerender();toast('Changes discarded')}).catch(fail)})};
+  if($('#sdraft'))$('#sdraft').onclick=function(){save(true,'draft')};
+  if($('#sv'))$('#sv').onclick=function(){save(true,isSuper()?'final':null)};
+  $('#svn').onclick=function(){step(1)};$('#prev').onclick=function(){step(-1)};
+  refreshDerived();markDirty()}
+function deleteDialog(){var onScan=S.tab!=='baby',many=S.rec.scans.length>1,btns=[{t:'Cancel',v:null}];
+  if(onScan&&many)btns.push({t:'Delete scan '+S.tab,v:'scan',cls:'d'});btns.push({t:'Delete whole record',v:'baby',cls:'d'});
+  modal('<h3>Delete</h3><div style="color:#5b6675;line-height:1.5">'+(onScan&&many?'Delete only <b>scan '+esc(S.tab)+'</b>, or the <b>whole record</b> of MRN '+esc(S.rec.mrn)+' ('+S.rec.scans.length+' scan rows)?':'Delete the <b>whole record</b> of MRN '+esc(S.rec.mrn)+'?')+'<br><br>Deleted values are copied to the Audit sheet first.</div>',btns).then(function(k){
+    if(!k)return;var p=k==='scan'?call('deleteScan',S.token,S.rec.mrn,S.tab):call('deleteBaby',S.token,S.rec.mrn);
+    p.then(function(r){S.dirty={baby:{},scans:{}};if(k==='baby'||!r){S.rec=null;toast('Record deleted');go('records');loadNotes();return}
+      S.rec=r;S.tab='baby';S.sec='Demographics';render();toast('Scan deleted');loadNotes()}).catch(fail)})}
+function rerender(){var y=window.scrollY;render();window.scrollTo(0,y)}
+function order(){var o=[];S.meta.sections.forEach(function(s){if(s[1]==='baby')o.push(['baby',s[0]])});S.rec.scans.forEach(function(sc){S.meta.sections.forEach(function(s){if(s[1]==='scan')o.push([String(sc.Scan_No),s[0]])})});return o}
+function step(d){var o=order(),i=0;o.forEach(function(x,k){if(x[0]===String(S.tab)&&x[1]===S.sec)i=k});var n=o[Math.min(Math.max(i+d,0),o.length-1)];switchTo(n[0],n[1])}
+function switchTo(tab,sec){(canEdit()?save(false):Promise.resolve()).then(function(){S.tab=tab;S.sec=sec;render();window.scrollTo(0,0)}).catch(fail)}
+function save(explicit,status){var cur=String(S.rec.baby.Record_Status),want=status==='draft'?'1':status==='final'?'2':null;
+  if(!isDirty()&&!(want&&want!==cur)){if(explicit)toast('Nothing to save');return Promise.resolve()}
+  var bad=[],warn=[];function scanP(obj,lbl){Object.keys(obj).forEach(function(k){var c=check(S.FM[k],obj[k]);if(c)(c[0]==='e'?bad:warn).push(lbl+label(S.FM[k])+' — '+c[1])})}
+  scanP(S.dirty.baby,'');Object.keys(S.dirty.scans).forEach(function(k){scanP(S.dirty.scans[k],'Scan '+k+': ')});
+  if(bad.length){modal('<h3>Please fix before saving</h3><ul style="color:#b3261e;padding-left:18px">'+bad.slice(0,12).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>',[{t:'OK',v:1,cls:'p'}]);return Promise.reject(new Error('VALIDATION'))}
+  var go2=warn.length&&status!=='draft'?confirmBox('Some values look unusual','<ul style="padding-left:18px">'+warn.slice(0,12).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>Save anyway?','Save anyway'):Promise.resolve(true);
+  var notesTouched=Object.keys(S.dirty.scans).some(function(k){return /Next_Scan|Scan_Date/.test(Object.keys(S.dirty.scans[k]).join(' '))})||'Discharged' in S.dirty.baby;
+  return go2.then(function(ok){if(!ok)throw new Error('CANCELLED');var st=$('#st');if(st)st.innerHTML='<span class="spin"></span> Saving…';
+    var payload=JSON.parse(JSON.stringify(S.dirty));if(want)payload.status=status;return call('saveRecord',S.token,S.rec.mrn,payload)}).then(function(r){
+    var mv=r.renumbered||{};if(S.tab!=='baby'&&mv[S.tab]){S.tab=String(mv[S.tab]);toast('Scans renumbered by date')}
+    S.rec=r;S.dirty={baby:{},scans:{}};if(S.tab!=='baby'&&!scanObj(S.tab))S.tab=String(r.scans[r.scans.length-1].Scan_No);
+    if(notesTouched)loadNotes();
+    if(explicit){rerender()}toast(status==='draft'?'Saved as draft':status==='final'?'Saved as final':'Saved')})}
+// silence expected rejections from validation/cancel
+window.addEventListener('unhandledrejection',function(e){var m=e.reason&&e.reason.message;if(m==='VALIDATION'||m==='CANCELLED'||m==='SESSION')e.preventDefault()});
+var _fail=fail;fail=function(e){if(e&&(e.message==='VALIDATION'||e.message==='CANCELLED'))return;_fail(e)};
+
+/* ======================= codebook ======================= */
+S.cb={sec:'',q:''};
+function codebookView(){var all=S.meta.fields.concat(S.meta.extra),M=S.meta;
+  var rows=all.filter(function(f){return (!S.cb.sec||f.s===S.cb.sec)&&(!S.cb.q||(f.n+' '+f.d).toLowerCase().indexOf(S.cb.q.toLowerCase())>-1)});
+  return '<main><h1>Codebook</h1><p class="sub">'+M.fields.length+' columns from your Excel file (same names, order and codes) + '+M.extra.length+' columns added by the app at the end of the sheet · '+M.fields.filter(function(f){return f.hide}).length+' columns not collected in the forms (kept in the sheet)</p>'+
+  '<div class="note"><b>'+M.flagged.length+' descriptions in row 2 look shifted.</b> For example, '+M.flagged.slice(0,4).map(function(x){return '<span class="mono">'+esc(x)+'</span>'}).join(', ')+' are labelled “1= Yes; 2= No” but hold measurements. The app treats them as numbers; row 2 of the sheet is left unchanged.</div>'+
+  '<div class="filters"><select id="cs"><option value="">All sections</option>'+M.sections.map(function(s){return '<option'+(S.cb.sec===s[0]?' selected':'')+'>'+esc(s[0])+'</option>'}).join('')+'</select><input id="cq" placeholder="Search column or description…" value="'+esc(S.cb.q)+'" style="width:280px"><span class="hint" style="margin:0">'+rows.length+' columns</span></div>'+
+  '<div class="card" style="padding:0;overflow-x:auto"><table><tr><th>#</th><th>Column</th><th>Section</th><th>Level</th><th>Input</th><th>Shown when</th><th>Codes / description in the file</th></tr>'+
+  rows.map(function(f){var i=all.indexOf(f)+1,g=M.gates[f.n];return '<tr'+(f.flag?' style="background:#fffaf0"':f.x?' style="background:#f6fbfb"':'')+'><td>'+i+'</td><td><b>'+esc(f.n)+'</b></td><td>'+esc(f.s)+'</td><td>'+f.l+'</td><td><span class="chip n">'+(f.multi?'multi-select':f.t)+'</span></td><td style="font-size:12px;color:#5b6675">'+(g?esc(g[0])+' = '+g[1]:'')+'</td><td style="color:#5b6675;font-size:12.5px">'+esc(f.d)+(f.flag?' <span class="chip w">! shifted label</span>':'')+(f.x?' <span class="chip t">added by app</span>':'')+(f.hide?' <span class="chip n">not collected (column kept)</span>':'')+(f.t==='calc'?' <span class="chip n">auto</span>':'')+'</td></tr>'}).join('')+'</table></div></main>'}
+function bindCodebook(){$('#cs').onchange=function(){S.cb.sec=this.value;render()};var q=$('#cq');q.oninput=function(){S.cb.q=q.value;var p=q.selectionStart;render();var n=$('#cq');n.focus();n.setSelectionRange(p,p)}}
+
+/* ======================= users ======================= */
+function usersView(){if(!S.users)return '<main><div class="empty"><span class="spin"></span> Loading users…</div></main>';
+  return '<main><h1>Users</h1><p class="sub">Only the superuser sees this page. <b>Viewer</b>: dashboard and records, read-only · <b>Data entry</b>: add and edit records · <b>Superuser</b>: everything, including users and deleting scans.</p>'+
+  '<div class="grid two" style="grid-template-columns:2fr 1fr;align-items:start"><div class="card" style="padding:0;overflow-x:auto"><table><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th>Last sign-in</th><th></th></tr>'+
+  S.users.map(function(u){return '<tr><td><b>'+esc(u.username)+'</b>'+(u.mustChange?' <span class="chip w">temp password</span>':'')+'</td><td>'+esc(u.fullName)+'</td><td><select data-role="'+esc(u.username)+'">'+['viewer','editor','superuser'].map(function(r){return '<option value="'+r+'"'+(u.role===r?' selected':'')+'>'+ROLE_LABEL[r]+'</option>'}).join('')+'</select></td>'+
+  '<td>'+(u.status==='Active'?'<span class="chip ok">Active</span>':'<span class="chip c">Disabled</span>')+'</td><td style="font-size:12px">'+esc(u.lastLogin||'never')+'</td><td style="white-space:nowrap"><button class="btn g sm" data-reset="'+esc(u.username)+'">Reset password</button> <button class="btn '+(u.status==='Active'?'d':'g')+' sm" data-tog="'+esc(u.username)+'" data-st="'+(u.status==='Active'?'Disabled':'Active')+'">'+(u.status==='Active'?'Disable':'Enable')+'</button></td></tr>'}).join('')+'</table></div>'+
+  '<form class="card" id="uf"><h3>Add a user</h3><p class="hint">They sign in with the temporary password and must set their own.</p><div class="f" style="margin-bottom:10px"><label>Username</label><input id="un" autocapitalize="none" placeholder="e.g. dr.hassan" required></div>'+
+  '<div class="f" style="margin-bottom:10px"><label>Full name</label><input id="ufn" required></div><div class="f" style="margin-bottom:10px"><label>Role</label><select id="ur"><option value="editor">Data entry</option><option value="viewer">Viewer</option><option value="superuser">Superuser</option></select></div>'+
+  '<div class="f" style="margin-bottom:10px"><label>Temporary password</label><div style="display:flex;gap:6px"><input id="up" value="'+genPw()+'" required><button type="button" class="btn g" id="ug">New</button></div></div><button class="btn p" style="width:100%">Add user</button></form></div></main>'}
+function bindUsers(){if(!S.users)return;
+  $$('[data-role]').forEach(function(s){s.onchange=function(){call('updateUser',S.token,s.dataset.role,{role:s.value}).then(function(u){S.users=u;render();toast('Role updated')}).catch(function(e){fail(e);render()})}});
+  $$('[data-tog]').forEach(function(b){b.onclick=function(){call('updateUser',S.token,b.dataset.tog,{status:b.dataset.st}).then(function(u){S.users=u;render()}).catch(fail)}});
+  $$('[data-reset]').forEach(function(b){b.onclick=function(){var pw=genPw();confirmBox('Reset password for '+b.dataset.reset+'?','The new temporary password will be <span class="mono">'+esc(pw)+'</span>. Give it to the user; they must change it at sign-in.','Reset').then(function(ok){
+    if(ok)call('resetPassword',S.token,b.dataset.reset,pw).then(function(u){S.users=u;render();showPw(b.dataset.reset,pw)}).catch(fail)})}});
+  if($('#ug'))$('#ug').onclick=function(){$('#up').value=genPw()};
+  if($('#uf'))$('#uf').onsubmit=function(e){e.preventDefault();var d={username:$('#un').value,fullName:$('#ufn').value,role:$('#ur').value,tempPassword:$('#up').value};
+    call('addUser',S.token,d).then(function(u){S.users=u;render();showPw(d.username.trim().toLowerCase(),d.tempPassword)}).catch(fail)}}
+function showPw(u,pw){modal('<h3>Sign-in details</h3><p>Username: <span class="mono">'+esc(u)+'</span><br>Temporary password: <span class="mono">'+esc(pw)+'</span></p><p class="hint">Copy these now — the password is not shown again.</p>',[{t:'Done',v:1,cls:'p'}])}
+
+/* ======================= start ======================= */
+S.token=LS.get('tne_token');
+if(S.token)boot();else loginView();
+/* ======================= TNH mobile additions ======================= */
+var ICO={
+ patients:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+ next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M12 14v3l2 1"/></svg>',
+ dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
+ entry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
+ book:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>',
+ users:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/><path d="M19 8v6M22 11h-6"/></svg>',
+ key:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14 9l2 2"/></svg>',
+ sheet:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>',
+ out:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>'
+};
+function tabbar(){var v=S.view,mo=(v==='more'||v==='codebook'||v==='users');
+  function t(go,lab,ic,cls,on){return '<a data-go="'+go+'" class="'+(cls||'')+(on?' on':'')+'">'+(cls==='mid'?'<i>'+ic+'</i>':ic)+'<span>'+lab+'</span></a>'}
+  return '<div class="tabbar">'+t('records','Patients',ICO.patients,'',v==='records')+t('next','Next scan',ICO.next,'',v==='next')+
+    t('dashboard','Dashboard',ICO.dash,'mid',v==='dashboard')+t('entry','Data entry',ICO.entry,'',v==='entry')+t('more','More',ICO.more,'',mo)+'</div>'}
+function nextView(){var L=S.nextList;
+  var body=!L?'<div class="empty" style="padding:30px"><span class="spin"></span> Loading…</div>':!L.length?'<div class="empty" style="padding:30px">No upcoming scans are booked</div>':
+    L.map(function(n,i){var od=n.left<0,d=n.date||'',lab=od?Math.abs(n.left)+'d late':n.left===0?'Today':n.left===1?'Tmrw':'in '+n.left+'d';
+      return '<div class="nx" data-ni="'+i+'"><div class="dt '+(od?'od':n.left<=7?'sn':'')+'">'+esc(d.slice(8,10)+'/'+d.slice(5,7))+'<small>'+lab+'</small></div>'+
+      '<div class="who"><b>'+esc(n.name||('MRN '+n.mrn))+'</b><span>MRN '+esc(n.mrn)+(n.ga!==''&&n.ga!=null?' · GA '+esc(n.ga):'')+' · booked at scan '+esc(n.scan)+'</span></div>'+
+      '<span style="color:#9aa5b5">&#8250;</span></div>'}).join('');
+  return '<main><h1>Next scan</h1><p class="sub">Booked follow-up echoes, soonest first (overdue at the top).</p><div class="card">'+body+'</div></main>'}
+function bindNext(){$$('.nx').forEach(function(it){it.onclick=function(){var n=S.nextList[+it.dataset.ni];openRecord(n.mrn,String(n.scan))}})}
+function moreView(){
+  return '<main><h1>More</h1><p class="sub">'+esc(S.user.fullName||S.user.username)+' · '+ROLE_LABEL[S.user.role]+'</p><div class="card mlist">'+
+   '<a data-go="codebook">'+ICO.book+'Codebook</a>'+(isSuper()?'<a data-go="users">'+ICO.users+'Users</a>':'')+
+   '<a id="mpw">'+ICO.key+'Change password</a>'+(S.sheetUrl?'<a href="'+esc(S.sheetUrl)+'" target="_blank" rel="noopener">'+ICO.sheet+'Open the Google Sheet</a>':'')+
+   '<a id="mout" class="out">'+ICO.out+'Sign out</a></div>'+
+   '<p class="sub" style="text-align:center;margin-top:22px;font-size:12px">TNH · Developed by Dr. Sarhan and Dr. Abdulaziz H.</p></main>'}
+function bindMore(){$('#mpw').onclick=function(){pwView(false)};
+  $('#mout').onclick=function(){call('logout',S.token).catch(function(){});S.token=null;LS.del('tne_token');loginView()}}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+
+</script>
+</body>
+</html>
